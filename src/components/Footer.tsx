@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/data/bimbing";
+import { INSTAGRAM_URL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/data/bimbing";
 import { InstagramIcon, MailIcon, WhatsAppIcon } from "./Icons";
 
 export function Footer() {
@@ -34,7 +34,7 @@ export function Footer() {
             </p>
             <div className="flex gap-3 text-white">
               <motion.a
-                href="https://www.instagram.com/kita.ajarin"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram resmi BIMBING"
@@ -76,7 +76,7 @@ export function Footer() {
                 { href: "#profil", label: "Tentang BIMBING" },
                 { href: "#study", label: "BIMBING STUDY" },
                 { href: "#career", label: "BIMBING CAREER" },
-                { href: "#mentors", label: "Mentor Pendamping" },
+                { href: "#mentors", label: "Experts & Leaders" },
                 { href: "#pusat-media", label: "Pusat Media" },
                 { href: "#faq", label: "FAQ BIMBING" },
               ].map((link) => (
@@ -109,6 +109,17 @@ export function Footer() {
                   className="hover:text-white underline underline-offset-2"
                 >
                   {WHATSAPP_DISPLAY}
+                </a>
+              </p>
+              <p>
+                <strong>Instagram:</strong>{" "}
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white underline underline-offset-2"
+                >
+                  @bimbing.my
                 </a>
               </p>
               <p>

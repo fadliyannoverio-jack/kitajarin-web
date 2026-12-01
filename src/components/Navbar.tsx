@@ -155,7 +155,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
               whileTap={{ scale: 0.96 }}
               className="py-2 px-1 hover:text-bimbing-blue rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
-              Mentors
+              Experts &amp; Leaders
             </motion.a>
 
             {/* Dropdown: Pusat Media */}
@@ -344,7 +344,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                 className="block font-semibold text-slate-700 py-2"
                 onClick={() => setMobileOpen(false)}
               >
-                Mentors
+                Experts &amp; Leaders
               </a>
 
               <div className="space-y-1">

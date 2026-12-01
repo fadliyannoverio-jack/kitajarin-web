@@ -1,8 +1,11 @@
 export type ProgramName = "BIMBING STUDY" | "BIMBING CAREER";
 export type FaqCategory = "all" | "umum" | "program" | "pendaftaran";
+export type ExpertCategoryFilter = "all" | "career" | "study" | "psychology";
 
 export const WHATSAPP_NUMBER = "6281319674736";
 export const WHATSAPP_DISPLAY = "0813-1967-4736";
+export const INSTAGRAM_URL =
+  "https://www.instagram.com/bimbing.my?dmpr=ZndhM2R0am1hbWps";
 
 export const VIDEOS = [
   {
@@ -116,78 +119,173 @@ export const MENTORING_STEPS = [
   {
     step: "04",
     title: "Latihan & Evaluasi",
-    summary: "Menerapkan materi lewat latihan soal, simulasi wawancara atau seleksi, serta masukan mentor.",
+    summary:
+      "Menerapkan materi lewat latihan soal, simulasi wawancara atau seleksi, serta masukan mentor.",
     detail:
       "Peserta mempraktikkan pemahaman melalui latihan terarah, bedah CV/portofolio, dan simulasi ujian atau wawancara dengan umpan balik langsung.",
   },
   {
     step: "05",
     title: "Cek Kesiapan Akhir",
-    summary: "Meninjau perkembangan bertahap sebelum peserta menghadapi seleksi masuk kampus atau rekrutmen.",
+    summary:
+      "Meninjau perkembangan bertahap sebelum peserta menghadapi seleksi masuk kampus atau rekrutmen.",
     detail:
       "Evaluasi akhir untuk memastikan peserta memahami kekuatan dirinya, siap secara teknis maupun mental, dan yakin melangkah ke tahap seleksi.",
   },
 ] as const;
 
-export const MENTORS = [
+export interface LeaderProfile {
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+  linkedin?: string;
+}
+
+export const LEADERS_SECTION_HEADER = {
+  title: "Meet the Leaders Behind Education & Career Empowerment.",
+  subtitle:
+    "Mengenal para inovator dan profesional muda yang menghadirkan wawasan, pengalaman, dan terobosan untuk mendukung pengembangan sumber daya manusia Indonesia.",
+} as const;
+
+export const FEATURED_LEADERS: LeaderProfile[] = [
   {
-    name: "Fiona Alya, S.Psi.",
-    role: "Lead Mentor BIMBING STUDY",
-    bio: "Mendampingi strategi seleksi masuk perguruan tinggi, psikologi pendidikan, dan konsultasi pemilihan jurusan.",
-    tag: "Persiapan PTN & Jurusan",
-    image: "images/fiona.jpg",
-    fallback:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80",
-    borderClass: "border-bimbing-skyDark",
-    roleClass: "text-bimbing-blue",
-    tagClass: "bg-sky-100 text-bimbing-skyDark",
+    name: "Adamas Belva Syah Devara, M.P.A., M.B.A.",
+    role: "Pendiri dan CEO Ruangguru",
+    bio: "Adamas Belva Syah Devara, M.P.A., M.B.A. merupakan pengusaha teknologi dan aktivis sosial yang memiliki perhatian khusus pada bidang pendidikan serta pengembangan talenta digital. Setelah menyelesaikan gelar ganda sarjana di bidang Ilmu Komputer dan Bisnis dari Nanyang Technological University (NTU) Singapura pada 2011 dan melanjutkan pendidikan pascasarjana gelar ganda di Universitas Harvard serta Universitas Stanford pada 2016, ia aktif mendorong transformasi akses pembelajaran di Indonesia. Ia mendirikan Ruangguru, sebuah perusahaan teknologi pendidikan terbesar di Asia Tenggara yang berfokus pada pemerataan kualitas pendidikan berbasis teknologi, serta sempat mengemban amanah sebagai Staf Khusus Presiden Bidang Inovasi.",
+    image: "/images/experts/adamas-belva.jpg",
+    linkedin: "https://id.linkedin.com/in/belvadevara",
   },
   {
-    name: "Adrian Ghezta, M.M.",
-    role: "Senior Career Consultant",
-    bio: "Praktisi HR yang mendampingi review CV ATS, pengenalan proses rekrutmen, dan simulasi wawancara kerja.",
-    tag: "Karier & Mock Interview",
-    image: "images/adrian.jpg",
-    fallback:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&auto=format&fit=crop&q=80",
-    borderClass: "border-bimbing-blue",
-    roleClass: "text-bimbing-skyDark",
-    tagClass: "bg-blue-100 text-bimbing-blue",
+    name: "Vina Andhiani Muliana, S.P., M.I.Kom.",
+    role: "Profesional BUMN, HR Practitioner & Kreator Konten Edukasi Karier",
+    bio: "Beliau merupakan profesional di bidang komunikasi korporasi dan pengembangan sumber daya manusia yang memiliki pengalaman panjang dalam dunia media serta ketenagakerjaan. Sepanjang kariernya, lulusan Universitas Padjadjaran dan London School of Public Relations ini pernah berkiprah sebagai jurnalis bisnis sebelum akhirnya bergabung dan menduduki posisi strategis di lingkungan Badan Usaha Milik Negara (BUMN), termasuk di MIND ID. Selain aktif menjalankan peran profesionalnya di sektor korporasi, beliau juga secara konsisten membagikan edukasi seputar dunia kerja dan pengembangan karier bagi generasi muda melalui platform digital, hingga meraih penghargaan Best of Learning & Education di TikTok Awards Indonesia serta masuk dalam daftar Forbes Indonesia 30 Under 30.",
+    image: "/images/experts/vina-muliana.jpg",
+    linkedin: "https://id.linkedin.com/in/vinamuliana",
+  },
+];
+
+// TODO: Lengkapi nama dan bio resmi CEO & Co-Founder BIMBING sesuai konfirmasi tim
+export const BIMBING_FOUNDERS: LeaderProfile[] = [
+  {
+    name: "CEO BIMBING (Nama menyusul)",
+    role: "Chief Executive Officer (CEO) BIMBING",
+    bio: "Memimpin visi, pengembangan program pendampingan pendidikan dan karier, serta kemitraan strategis BIMBING bagi pelajar dan lulusan baru.",
+    image: "/images/experts/ceo-bimbing.jpg",
   },
   {
-    name: "Nadia Putri, S.I.Kom.",
-    role: "Personal Branding Specialist",
-    bio: "Berfokus pada penyusunan profil LinkedIn, portofolio, serta komunikasi profesional bagi lulusan baru.",
-    tag: "LinkedIn & Personal Branding",
-    image: "images/nadia.jpg",
-    fallback:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&auto=format&fit=crop&q=80",
-    borderClass: "border-amber-500",
-    roleClass: "text-amber-700",
-    tagClass: "bg-amber-100 text-amber-900",
+    name: "Co-Founder BIMBING (Nama menyusul)",
+    role: "Co-Founder BIMBING",
+    bio: "Berperan dalam perancangan kurikulum personal mentoring, operasional pendampingan, dan kolaborasi bersama mentor serta mitra.",
+    image: "/images/experts/co-founder-bimbing.jpg",
   },
-] as const;
+];
+
+export interface ExpertEntry {
+  no: number;
+  name: string;
+  role: string;
+  expertise: string;
+  category: string;
+  filterGroup: Exclude<ExpertCategoryFilter, "all">;
+  linkedin: string;
+  bio: string;
+}
+
+export const EXPERT_LIST: ExpertEntry[] = [
+  {
+    no: 1,
+    name: "Challida Hikmarani",
+    role: "Certified Career and Self-Growth Coach",
+    expertise: "Career coaching, transisi karier, persiapan studi lanjut dan beasiswa",
+    category: "Career Development & Coaching",
+    filterGroup: "career",
+    linkedin: "https://id.linkedin.com/in/coachrani",
+    bio: "Punya pengalaman 15 tahun di pengembangan karier, bergelar S1 dan S2 Communication Studies, dan bersertifikat Certified Professional Career Coach. Pernah menjadi career coach di RevoU dan Randstad RiseSmart.",
+  },
+  {
+    no: 2,
+    name: "Yuni Herdy Yanti, M.Psi., Psikolog",
+    role: "Adult Clinical Psychologist & Career Counselor",
+    expertise: "Konseling karier, asesmen psikologis, penyusunan CV, LinkedIn, dan portofolio",
+    category: "Psychology & Assessment",
+    filterGroup: "psychology",
+    linkedin: "https://id.linkedin.com/in/yuni-herdy",
+    bio: "Psikolog klinis dewasa dan konselor karier di Jakarta. Menjadi career coach di RevoU selama sekitar 4 tahun 9 bulan, membimbing peserta menyusun CV, profil LinkedIn, dan portofolio, serta pernah menjadi konselor di Fakultas Psikologi Unika Atma Jaya.",
+  },
+  {
+    no: 3,
+    name: "Shakira Amirah",
+    role: "Alumni Fakultas Kedokteran Universitas Indonesia, Content Creator, dan pembicara",
+    expertise: "Prestasi akademik, strategi belajar, pengembangan diri, dan motivasi pendidikan",
+    category: "BIMBING Study",
+    filterGroup: "study",
+    linkedin: "https://www.linkedin.com/in/shakiraamirah/",
+    bio: "Shakira Amirah dikenal sebagai salah satu mahasiswa berprestasi Universitas Indonesia yang meraih penghargaan Mahasiswa Berprestasi Utama UI 2023. Ia juga dikenal melalui kompetisi Clash of Champions yang diselenggarakan Ruangguru, berpengalaman dalam penelitian dan publikasi ilmiah, serta pernah menjadi pembicara di TEDxUNDIP 3.0.",
+  },
+  {
+    no: 4,
+    name: "Vina Muliana",
+    role: "HR Practitioner, Career Content Creator, dan Co-Founder BEBASKERJA.co",
+    expertise:
+      "Pengembangan karier, persiapan dunia kerja, Human Resources, dan personal branding",
+    category: "BIMBING Career",
+    filterGroup: "career",
+    linkedin: "https://id.linkedin.com/in/vinamuliana",
+    bio: "Vina Muliana merupakan praktisi Human Resources sekaligus kreator konten edukasi karier dan dunia kerja. Ia memiliki pengalaman di bidang Human Resources, khususnya pengembangan talenta dan pengalaman karyawan, serta pernah berkarier di Mining Industry Indonesia dan Kementerian BUMN.",
+  },
+  {
+    no: 5,
+    name: "Rina Nurhudi Ramdhani",
+    role: "Assistant Professor, Universitas Pendidikan Indonesia",
+    expertise: "Konseling karier, bimbingan konseling, pendidikan tinggi",
+    category: "Academic (Career Counseling)",
+    filterGroup: "psychology",
+    linkedin: "https://id.linkedin.com/in/rinanurhudir",
+    bio: "Dosen dan peneliti di bidang bimbingan konseling, pengembangan karier, dan pendidikan tinggi, dengan fokus pada pendekatan indigenous dalam konseling karier.",
+  },
+  {
+    no: 6,
+    name: "Sabda PS",
+    role: "Co-founder & CEO Zenius Group",
+    expertise: "Edtech, pembelajaran K-12, persiapan UTBK",
+    category: "Education Technology",
+    filterGroup: "study",
+    linkedin: "https://www.linkedin.com/in/sabda-ps-40bb1383",
+    bio: "Memulai Zenius pada 2004 lewat bimbingan belajar offline bersama Medy Suharta, lalu Zenius berbadan hukum pada 2007. Zenius beroperasi kembali sejak Juli 2024 di bawah Zenius Group.",
+  },
+  {
+    no: 7,
+    name: "Adamas Belva Syah Devara",
+    role: "Co-founder & CEO Ruangguru",
+    expertise: "Edtech, platform tutor dan pembelajaran online",
+    category: "Education Technology",
+    filterGroup: "study",
+    linkedin: "https://id.linkedin.com/in/belvadevara",
+    bio: "Lulusan NTU di bidang ilmu komputer dan manajemen bisnis, pernah menjadi konsultan McKinsey, lalu menempuh studi master di Stanford dan Harvard. Mendirikan Ruangguru bersama Iman Usman pada 2014.",
+  },
+];
 
 export const GALLERY_ITEMS = [
   {
     title: "Pendampingan Tatap Muka",
-    alt: "Sesi pendampingan tatap muka",
-    src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&auto=format&fit=crop&q=80",
+    alt: "Sesi pendampingan belajar tatap muka bersama mentor BIMBING",
+    src: "/images/galeri/pendampingan-tatap-muka.jpg",
   },
   {
     title: "Workshop CV & Karier",
-    alt: "Workshop CV dan persiapan karier",
-    src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500&auto=format&fit=crop&q=80",
+    alt: "Diskusi materi dan peninjauan catatan bersama website BIMBING",
+    src: "/images/galeri/workshop-cv-karier.jpg",
   },
   {
     title: "Sesi Belajar Online",
-    alt: "Kelas pendampingan online",
-    src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=500&auto=format&fit=crop&q=80",
+    alt: "Sesi belajar dan konsultasi online melalui video meeting bersama mentor",
+    src: "/images/galeri/sesi-belajar-online.jpg",
   },
   {
     title: "Konsultasi 1-on-1",
-    alt: "Konsultasi personal bersama mentor",
-    src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&auto=format&fit=crop&q=80",
+    alt: "Konsultasi personal 1-on-1 bersama mentor menggunakan laptop",
+    src: "/images/galeri/konsultasi-1on1.jpg",
   },
 ] as const;
 
