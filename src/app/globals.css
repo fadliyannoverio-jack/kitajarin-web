@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bimbing-blue: #1E50D6;
+  --color-bimbing-sky: #00A3FF;
+  --color-bimbing-skyDark: #0369A1;
+  --color-bimbing-yellow: #FFB800;
+  --color-bimbing-dark: #0F172A;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a[href],
+  select,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
