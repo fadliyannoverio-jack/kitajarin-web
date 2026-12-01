@@ -28,28 +28,28 @@ export const PRINCIPLES = [
     title: "Personalized",
     description:
       "Menyesuaikan arahan, materi, dan ritme belajar dengan kemampuan serta target tiap peserta.",
-    badgeClass: "bg-blue-100 text-bimbing-blue",
+    badgeClass: "bg-blue-100 text-bimbing-blue dark:bg-blue-950 dark:text-sky-300",
   },
   {
     number: "2",
     title: "Accessible",
     description:
       "Menyediakan pendampingan secara online maupun pertemuan langsung sesuai layanan yang tersedia.",
-    badgeClass: "bg-sky-100 text-bimbing-skyDark",
+    badgeClass: "bg-sky-100 text-bimbing-skyDark dark:bg-sky-950 dark:text-sky-300",
   },
   {
     number: "3",
     title: "Growth-Oriented",
     description:
       "Membantu peserta mengenali kekurangan, berlatih, dan mengukur perkembangan secara bertahap.",
-    badgeClass: "bg-amber-100 text-amber-800",
+    badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
   },
   {
     number: "4",
     title: "Collaborative",
     description:
       "Membangun ruang diskusi terbuka yang jujur dan terstruktur antara mentor dan peserta.",
-    badgeClass: "bg-indigo-100 text-indigo-700",
+    badgeClass: "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300",
   },
 ] as const;
 

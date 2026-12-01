@@ -9,13 +9,15 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { PROGRAMS, VIDEOS, type ProgramName } from "@/data/bimbing";
+import { GALLERY_ITEMS, PROGRAMS, VIDEOS, type ProgramName } from "@/data/bimbing";
 import { ArrowRightIcon, CheckCircleIcon, PlayCircleIcon } from "./Icons";
 import { ScrollReveal } from "./ScrollReveal";
 
 interface HeroAndVideosProps {
   onOpenRegister: (program: ProgramName) => void;
 }
+
+const SLIDE_TRACK = [...GALLERY_ITEMS, ...GALLERY_ITEMS];
 
 export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
   const heroRef = useRef<HTMLElement>(null);
@@ -26,12 +28,11 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
     offset: ["start start", "end start"],
   });
 
-  const yBackSilhouette = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const yFrontSilhouette = useTransform(scrollYProgress, [0, 1], [0, -36]);
-  const yHeroContent = useTransform(scrollYProgress, [0, 1], [0, 26]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.72]);
+  const yPhotoBackdrop = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const yFrontSilhouette = useTransform(scrollYProgress, [0, 1], [0, -22]);
+  const yHeroContent = useTransform(scrollYProgress, [0, 1], [0, 22]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.92], [1, 0.8]);
 
-  // Cursor-tracking MotionValues for smooth 3D headline look & parallax
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 130, damping: 20 });
@@ -64,93 +65,75 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
 
   return (
     <>
-      {/* Hero Section with Layered Blue Silhouettes, Cursor Tracking & Left-Right Layout */}
+      {/* Hero Section with Seamless Gliding Documentation Photos, Balanced Shadow & Cursor Tracking */}
       <section
         ref={heroRef}
         id="home"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="pt-32 pb-24 lg:pt-40 lg:pb-32 bg-gradient-to-b from-sky-50 via-white to-slate-50 relative overflow-hidden"
+        className="pt-32 pb-24 lg:pt-40 lg:pb-32 bg-slate-900 relative overflow-hidden"
       >
-        {/* Back Silhouette Layer */}
+        {/* Seamless GPU-Accelerated Horizontal Photo Glide */}
         <motion.div
-          style={{ y: yBackSilhouette }}
+          style={{ y: yPhotoBackdrop }}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          className="pointer-events-none absolute -inset-y-12 inset-x-0 z-0 overflow-hidden"
         >
-          <svg
-            className="absolute -top-12 -left-24 w-[420px] sm:w-[580px] h-auto text-bimbing-sky/20"
-            viewBox="0 0 600 420"
-            fill="none"
-          >
-            <path
-              d="M-40 40C90 10 190 95 270 165C350 235 450 250 560 195V-20H-40V40Z"
-              fill="currentColor"
-            />
-            <path
-              d="M-20 120C110 85 215 160 305 225C385 282 475 295 570 250"
-              stroke="#1E50D6"
-              strokeOpacity="0.16"
-              strokeWidth="2"
-            />
-          </svg>
-
-          <svg
-            className="absolute -top-8 -right-20 w-[440px] sm:w-[640px] h-auto"
-            viewBox="0 0 640 460"
-            fill="none"
-          >
-            <path
-              d="M680 0H210C255 95 340 165 445 190C535 212 615 268 680 350V0Z"
-              fill="#00A3FF"
-              fillOpacity="0.14"
-            />
-            <path
-              d="M680 0H325C365 82 435 138 522 158C592 174 645 212 680 268V0Z"
-              fill="#1E50D6"
-              fillOpacity="0.14"
-            />
-            <path
-              d="M285 24C340 112 425 168 532 186C590 196 635 222 670 258"
-              stroke="#FFB800"
-              strokeOpacity="0.45"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <div className="hero-marquee flex h-full w-[400%] md:w-[266.67%]">
+            {SLIDE_TRACK.map((photo, idx) => (
+              <div
+                key={`${photo.title}-${idx}`}
+                className="relative w-[12.5%] shrink-0 h-full overflow-hidden"
+              >
+                <img
+                  src={photo.src}
+                  alt=""
+                  width={900}
+                  height={675}
+                  fetchPriority={idx < 3 ? "high" : "auto"}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            ))}
+          </div>
         </motion.div>
 
-        {/* Front Silhouette Layer */}
+        {/* Lighter Balanced Shadow / Scrim Layers (Photos Visible, Text Legible) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-slate-950/38"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-slate-950/78 via-slate-950/48 to-slate-900/20"
+        />
+
+        {/* Subtle Brand Blue & Amber Horizon Silhouettes at Bottom Edge */}
         <motion.div
           style={{ y: yFrontSilhouette }}
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden"
         >
           <svg
-            className="w-full h-36 sm:h-48 lg:h-56"
-            viewBox="0 0 1440 240"
+            className="w-full h-24 sm:h-32"
+            viewBox="0 0 1440 160"
             preserveAspectRatio="none"
             fill="none"
           >
             <path
-              d="M0 165C180 95 360 110 540 155C720 200 910 215 1110 155C1245 114 1355 115 1440 140V240H0V165Z"
+              d="M0 95C210 45 420 55 640 92C860 129 1120 122 1440 65V160H0V95Z"
               fill="#00A3FF"
-              fillOpacity="0.13"
+              fillOpacity="0.2"
             />
             <path
-              d="M0 195C210 140 410 155 620 192C830 229 1060 215 1260 160C1330 141 1390 138 1440 148V240H0V195Z"
+              d="M0 118C240 80 480 95 740 122C980 146 1220 126 1440 92V160H0V118Z"
               fill="#1E50D6"
-              fillOpacity="0.14"
+              fillOpacity="0.3"
             />
             <path
-              d="M0 218C260 185 510 205 760 218C1010 231 1240 202 1440 185V240H0V218Z"
-              fill="#0F172A"
-              fillOpacity="0.06"
-            />
-            <path
-              d="M0 176C195 118 375 130 560 172C755 216 945 218 1135 162C1255 126 1360 124 1440 144"
+              d="M0 102C225 56 440 68 670 104C910 140 1160 130 1440 76"
               stroke="#FFB800"
-              strokeOpacity="0.4"
+              strokeOpacity="0.5"
               strokeWidth="2"
             />
           </svg>
@@ -159,7 +142,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
         {/* Left-Right Balanced Hero Grid */}
         <motion.div
           style={{ y: yHeroContent, opacity: heroOpacity }}
-          className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10"
+          className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10"
         >
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Cursor-Following Headline & Primary CTAs */}
@@ -175,13 +158,13 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ type: "spring", visualDuration: 0.35, bounce: 0.1 }}
               >
-                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6 drop-shadow-sm">
                   Jangan Bimbang, <br />
-                  <span className="text-bimbing-blue">Kita Bimbing.</span>
+                  <span className="text-sky-400">Kita Bimbing.</span>
                 </h1>
               </motion.div>
 
-              <p className="text-base sm:text-lg text-slate-700 max-w-2xl mb-8 leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-100 max-w-3xl mb-8 leading-relaxed text-justify drop-shadow-sm">
                 Platform pendampingan pendidikan dan pengembangan karier. Kami mendampingi siswa
                 dan lulusan baru mempersiapkan diri menuju perguruan tinggi maupun dunia kerja
                 melalui <em>personal mentoring</em> secara online dan tatap muka.
@@ -193,7 +176,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => onOpenRegister(previewProgram)}
-                  className="px-7 py-3.5 bg-bimbing-blue hover:bg-blue-700 text-white font-bold rounded-full shadow-sm flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                  className="px-7 py-3.5 bg-bimbing-blue hover:bg-blue-600 text-white font-bold rounded-full shadow-lg flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
                 >
                   <span>Daftar Program</span>
                   <ArrowRightIcon className="w-4 h-4" />
@@ -203,7 +186,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                   href="#video"
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-7 py-3.5 bg-white hover:bg-slate-100 text-slate-800 font-bold rounded-full border border-slate-200 shadow-sm text-center flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                  className="px-7 py-3.5 bg-white/95 hover:bg-white text-slate-900 font-bold rounded-full border border-white/30 shadow-md text-center flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <PlayCircleIcon className="w-5 h-5 text-bimbing-blue" />
                   <span>Tonton Video</span>
@@ -213,7 +196,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                   href="#study"
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-7 py-3.5 bg-white hover:bg-slate-100 text-slate-800 font-bold rounded-full border border-slate-200 shadow-sm text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                  className="px-7 py-3.5 bg-slate-900/75 hover:bg-slate-900 text-white font-bold rounded-full border border-white/30 shadow-md text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Lihat Pilihan Program
                 </motion.a>
@@ -225,19 +208,19 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
               style={{ x: cardShiftX, y: cardShiftY }}
               className="lg:col-span-5"
             >
-              <div className="bg-white/95 rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-7">
+              <div className="bg-white/95 dark:bg-slate-900/95 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-3 mb-5">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-bimbing-blue">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-bimbing-blue dark:text-sky-400">
                     Pilih Jalur Pendampingan
                   </span>
-                  <span className="text-xs font-semibold text-slate-600">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                     Online &amp; Tatap Muka
                   </span>
                 </div>
 
                 {/* Program Switcher */}
                 <div
-                  className="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-slate-100 mb-5"
+                  className="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 mb-5"
                   role="group"
                   aria-label="Pratinjau program BIMBING"
                 >
@@ -251,7 +234,9 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                         onClick={() => setPreviewProgram(prog.name)}
                         aria-pressed={isActive}
                         className={`relative py-2.5 px-3 rounded-lg text-xs font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue ${
-                          isActive ? "text-white" : "text-slate-700 hover:text-slate-900"
+                          isActive
+                            ? "text-white"
+                            : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
                         {isActive && (
@@ -275,16 +260,19 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ type: "spring", visualDuration: 0.2, bounce: 0.1 }}
                   >
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold text-slate-900 dark:text-white">
                       {activeProgramData.subtitle}
                     </p>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed mb-4">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed mb-4 text-justify">
                       {activeProgramData.description}
                     </p>
                     <ul className="space-y-2 mb-5">
                       {activeProgramData.bullets.slice(0, 3).map((b, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                          <CheckCircleIcon className="w-4 h-4 text-bimbing-blue shrink-0 mt-0.5" />
+                        <li
+                          key={i}
+                          className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200"
+                        >
+                          <CheckCircleIcon className="w-4 h-4 text-bimbing-blue dark:text-sky-400 shrink-0 mt-0.5" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -294,7 +282,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                       whileHover={{ y: -1 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={() => onOpenRegister(activeProgramData.name)}
-                      className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                      className="w-full py-3 rounded-xl bg-slate-900 dark:bg-bimbing-blue hover:bg-slate-800 dark:hover:bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:focus-visible:outline-sky-400"
                     >
                       <span>Daftar {activeProgramData.name}</span>
                       <ArrowRightIcon className="w-3.5 h-3.5" />
@@ -308,18 +296,21 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
       </section>
 
       {/* Video Showcase Section */}
-      <section id="video" className="py-20 bg-slate-50 border-t border-slate-200/70">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <section
+        id="video"
+        className="py-20 bg-slate-50 dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 transition-colors duration-200"
+      >
+        <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-bimbing-skyDark font-bold text-sm tracking-wider uppercase">
+              <span className="text-bimbing-skyDark dark:text-sky-400 font-bold text-sm tracking-wider uppercase">
                 Video Pengenalan
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
                 Kenali BIMBING Lebih Dekat
               </h2>
             </div>
-            <p className="text-slate-600 text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed text-justify">
               Putar kedua video berikut untuk mengenal layanan pendampingan BIMBING dan panduan
               menjelajahi website resmi kami.
             </p>
@@ -328,7 +319,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
           <div className="grid md:grid-cols-2 gap-6">
             {VIDEOS.map((video, idx) => (
               <ScrollReveal key={video.id} delay={idx * 0.08}>
-                <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm h-full">
+                <div className="bg-white dark:bg-slate-800/80 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm h-full">
                   <div className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
                     <iframe
                       className="w-full h-full"
@@ -340,8 +331,12 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                     />
                   </div>
                   <div className="px-2 pt-3 pb-1">
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900">{video.title}</h3>
-                    <p className="text-xs text-slate-600 mt-1">{video.description}</p>
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                      {video.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                      {video.description}
+                    </p>
                   </div>
                 </div>
               </ScrollReveal>

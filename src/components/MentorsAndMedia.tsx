@@ -42,20 +42,24 @@ function LeaderRowItem({
           width={128}
           height={128}
           loading="lazy"
-          className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top shrink-0 border border-slate-200 shadow-sm bg-slate-100"
+          className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top shrink-0 border border-slate-200 dark:border-slate-700 shadow-sm bg-slate-100 dark:bg-slate-800"
         />
         <div className="min-w-0">
-          <h3 className="font-extrabold text-slate-900 text-lg leading-snug">{person.name}</h3>
-          <p className="text-xs sm:text-sm font-semibold text-bimbing-blue mt-0.5 mb-3">
+          <h3 className="font-extrabold text-slate-900 dark:text-white text-lg leading-snug">
+            {person.name}
+          </h3>
+          <p className="text-xs sm:text-sm font-semibold text-bimbing-blue dark:text-sky-400 mt-0.5 mb-3">
             {person.role}
           </p>
-          <p className="text-sm text-slate-600 leading-relaxed">{person.bio}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
+            {person.bio}
+          </p>
           {person.linkedin && (
             <a
               href={person.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-bimbing-blue hover:underline"
+              className="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-bimbing-blue dark:text-sky-400 hover:underline"
             >
               <span>Profil LinkedIn</span>
               <ExternalLinkIcon className="w-3.5 h-3.5" />
@@ -79,52 +83,62 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
 
   return (
     <>
-      {/* Leaders, Founders & Expert List Section (2-column editorial layout) */}
-      <section id="mentors" className="py-24 bg-white border-t border-slate-200">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-          {/* Header matching reference layout */}
-          <ScrollReveal className="max-w-4xl mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+      {/* Leaders, Founders & Expert List Section (2-column editorial layout with center divider) */}
+      <section
+        id="mentors"
+        className="py-24 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors duration-200"
+      >
+        <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+          <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight max-w-2xl">
               {LEADERS_SECTION_HEADER.title}
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed text-justify max-w-xl">
               {LEADERS_SECTION_HEADER.subtitle}
             </p>
           </ScrollReveal>
 
-          {/* 2-Column Featured Leaders */}
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-12">
+          {/* 2-Column Featured Leaders with Vertical Center Divider */}
+          <div className="relative grid md:grid-cols-2 gap-x-14 lg:gap-x-20 gap-y-12">
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 -translate-x-1/2"
+            />
             {FEATURED_LEADERS.map((leader, idx) => (
               <LeaderRowItem key={leader.name} person={leader} delay={idx * 0.08} />
             ))}
           </div>
 
           {/* Tim Kepemimpinan BIMBING (CEO & Co-Founder) */}
-          <div className="mt-16 pt-14 border-t border-slate-200">
+          <div className="mt-16 pt-14 border-t border-slate-200 dark:border-slate-800">
             <ScrollReveal className="mb-10">
-              <span className="text-bimbing-blue font-bold text-xs uppercase tracking-wider">
+              <span className="text-bimbing-blue dark:text-sky-400 font-bold text-xs uppercase tracking-wider">
                 Kepemimpinan BIMBING
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">
                 CEO &amp; Co-Founder BIMBING
               </h3>
             </ScrollReveal>
 
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-12">
+            <div className="relative grid md:grid-cols-2 gap-x-14 lg:gap-x-20 gap-y-12">
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 -translate-x-1/2"
+              />
               {BIMBING_FOUNDERS.map((founder, idx) => (
                 <LeaderRowItem key={founder.role} person={founder} delay={idx * 0.08} />
               ))}
             </div>
           </div>
 
-          {/* Full Expert List Directory from expert list -1.pdf */}
-          <div className="mt-16 pt-14 border-t border-slate-200">
+          {/* Full Expert List Directory with Vertical Center Divider */}
+          <div className="mt-16 pt-14 border-t border-slate-200 dark:border-slate-800">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
               <div>
-                <span className="text-bimbing-skyDark font-bold text-xs uppercase tracking-wider">
+                <span className="text-bimbing-skyDark dark:text-sky-400 font-bold text-xs uppercase tracking-wider">
                   Daftar Pakar (Expert List)
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">
                   Direktori Pakar &amp; Praktisi BIMBING
                 </h3>
               </div>
@@ -146,7 +160,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                       className={`px-4 py-2 rounded-full text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue ${
                         isActive
                           ? "bg-bimbing-blue text-white"
-                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
                       }`}
                     >
                       {f.label}
@@ -156,7 +170,11 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+            <div className="relative grid md:grid-cols-2 gap-x-14 lg:gap-x-20 gap-y-8">
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 -translate-x-1/2"
+              />
               <AnimatePresence mode="popLayout">
                 {filteredExperts.map((expert) => (
                   <motion.div
@@ -166,33 +184,35 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ type: "spring", visualDuration: 0.22, bounce: 0.1 }}
-                    className="py-5 border-b border-slate-200 flex flex-col justify-between gap-3"
+                    className="py-5 border-b border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3"
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                        <span className="text-xs font-extrabold text-bimbing-blue bg-blue-50 px-2.5 py-1 rounded-md">
+                        <span className="text-xs font-extrabold text-bimbing-blue dark:text-sky-300 bg-blue-50 dark:bg-blue-950 px-2.5 py-1 rounded-md">
                           {expert.category}
                         </span>
                         <a
                           href={expert.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-bimbing-blue"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-bimbing-blue dark:hover:text-sky-400"
                         >
                           <span>LinkedIn</span>
                           <ExternalLinkIcon className="w-3.5 h-3.5" />
                         </a>
                       </div>
-                      <h4 className="text-base font-extrabold text-slate-900 mt-2">
+                      <h4 className="text-base font-extrabold text-slate-900 dark:text-white mt-2">
                         {expert.name}
                       </h4>
-                      <p className="text-xs font-semibold text-bimbing-skyDark mt-0.5">
+                      <p className="text-xs font-semibold text-bimbing-skyDark dark:text-sky-400 mt-0.5">
                         {expert.role}
                       </p>
-                      <p className="text-xs font-medium text-slate-700 mt-2">
+                      <p className="text-xs font-medium text-slate-700 dark:text-slate-200 mt-2 text-justify">
                         <strong>Bidang Keahlian:</strong> {expert.expertise}
                       </p>
-                      <p className="text-sm text-slate-600 mt-2 leading-relaxed">{expert.bio}</p>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed text-justify">
+                        {expert.bio}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
@@ -203,18 +223,21 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
       </section>
 
       {/* Pusat Media */}
-      <section id="pusat-media" className="py-24 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <section
+        id="pusat-media"
+        className="py-24 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-200"
+      >
+        <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
+              <span className="text-bimbing-blue dark:text-sky-400 font-bold text-sm tracking-wider uppercase">
                 Pusat Media Resmi
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
                 Pusat Informasi &amp; Publikasi
               </h2>
             </div>
-            <p className="text-slate-600 text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed text-justify">
               Rilis berita resmi, siaran pers, pengumuman pendaftaran, dan dokumentasi kegiatan
               BIMBING.
             </p>
@@ -222,16 +245,18 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
 
           {/* Pengumuman */}
           <div id="pengumuman" className="mb-12">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Pengumuman Program</h3>
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
+              Pengumuman Program
+            </h3>
+            <div className="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
-                <span className="px-2.5 py-1 bg-blue-100 text-bimbing-blue text-xs font-bold rounded-md">
+                <span className="px-2.5 py-1 bg-blue-100 dark:bg-blue-950 text-bimbing-blue dark:text-sky-300 text-xs font-bold rounded-md">
                   BATCH I 2026/2027
                 </span>
-                <h4 className="text-base font-bold text-slate-900 mt-2">
+                <h4 className="text-base font-bold text-slate-900 dark:text-white mt-2">
                   Pendaftaran Program BIMBING STUDY &amp; BIMBING CAREER
                 </h4>
-                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed text-justify">
                   Informasi jadwal kelas, biaya, dan ketentuan pendaftaran terbaru disampaikan
                   langsung oleh tim BIMBING setelah pengisian formulir.
                 </p>
@@ -252,19 +277,21 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <div
               id="siaran-pers"
-              className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between"
+              className="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between"
             >
               <div>
-                <h3 className="text-lg font-bold text-slate-900 mb-4">Siaran Pers Resmi</h3>
-                <article className="border-b border-slate-100 pb-4 mb-4">
-                  <span className="text-xs font-medium text-slate-600">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
+                  Siaran Pers Resmi
+                </h3>
+                <article className="border-b border-slate-100 dark:border-slate-700 pb-4 mb-4">
+                  <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                     Jadwal rilis kegiatan: 13 Desember 2026 | Jakarta
                   </span>
-                  <h4 className="text-base font-bold text-slate-900 mt-1.5 leading-snug">
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white mt-1.5 leading-snug">
                     BIMBING Luncurkan Layanan Personal Mentoring Online dan Tatap Muka untuk Pelajar
                     dan Lulusan Baru
                   </h4>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed text-justify">
                     Untuk membantu adaptasi menuju perguruan tinggi dan dunia kerja, BIMBING
                     menggabungkan sesi konsultasi daring serta pendampingan langsung.
                   </p>
@@ -275,7 +302,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         style={{ overflow: "hidden" }}
-                        className="text-sm text-slate-600 mt-3 leading-relaxed pt-3 border-t border-slate-100"
+                        className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed pt-3 border-t border-slate-100 dark:border-slate-700 text-justify"
                       >
                         Melalui dua jalur utama BIMBING STUDY dan BIMBING CAREER, peserta
                         memperoleh ruang diskusi terstruktur bersama mentor untuk pemetaan potensi,
@@ -292,13 +319,13 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                   onClick={() =>
                     setExpandedArticle((prev) => (prev === "press" ? null : "press"))
                   }
-                  className="text-xs font-bold text-bimbing-blue hover:underline"
+                  className="text-xs font-bold text-bimbing-blue dark:text-sky-400 hover:underline"
                 >
                   {expandedArticle === "press" ? "Tutup Ringkasan" : "Baca Ringkasan Lengkap"}
                 </motion.button>
                 <a
                   href="#contact"
-                  className="text-xs font-semibold text-slate-600 hover:text-bimbing-blue"
+                  className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-bimbing-blue dark:hover:text-sky-400"
                 >
                   Kontak Humas
                 </a>
@@ -307,17 +334,21 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
 
             <div
               id="berita"
-              className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between"
+              className="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between"
             >
               <div>
-                <h3 className="text-lg font-bold text-slate-900 mb-4">Artikel Edukasi</h3>
-                <article className="border-b border-slate-100 pb-4 mb-4">
-                  <span className="text-xs font-medium text-slate-600">01 November 2026</span>
-                  <h4 className="text-base font-bold text-slate-900 mt-1.5 leading-snug">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
+                  Artikel Edukasi
+                </h3>
+                <article className="border-b border-slate-100 dark:border-slate-700 pb-4 mb-4">
+                  <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                    01 November 2026
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white mt-1.5 leading-snug">
                     5 Hal yang Perlu Disiapkan Calon Mahasiswa Sebelum Seleksi Masuk Perguruan
                     Tinggi
                   </h4>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed text-justify">
                     Selain menguasai materi ujian, pemetaan pilihan jurusan, latihan soal rutin,
                     dan evaluasi mingguan membantu menjaga kesiapan belajar.
                   </p>
@@ -328,7 +359,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         style={{ overflow: "hidden" }}
-                        className="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-100 space-y-1.5 list-disc pl-4"
+                        className="text-xs text-slate-600 dark:text-slate-300 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 space-y-1.5 list-disc pl-4 text-justify"
                       >
                         <li>Petakan kemampuan awal pada materi inti seleksi.</li>
                         <li>Tentukan target jurusan dan kampus sesuai minat.</li>
@@ -343,13 +374,13 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setExpandedArticle((prev) => (prev === "edu" ? null : "edu"))}
-                  className="text-xs font-bold text-bimbing-skyDark hover:underline"
+                  className="text-xs font-bold text-bimbing-skyDark dark:text-sky-400 hover:underline"
                 >
                   {expandedArticle === "edu" ? "Tutup Poin Artikel" : "Baca Poin Persiapan"}
                 </motion.button>
                 <a
                   href="#study"
-                  className="text-xs font-semibold text-slate-600 hover:text-bimbing-blue"
+                  className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-bimbing-blue dark:hover:text-sky-400"
                 >
                   Lihat BIMBING STUDY
                 </a>
@@ -357,9 +388,9 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
             </div>
           </div>
 
-          {/* Galeri Dokumentasi Kegiatan (4 foto asli sesuai slot) */}
+          {/* Galeri Dokumentasi Kegiatan */}
           <div id="galeri">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
               Galeri Dokumentasi Kegiatan
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -370,7 +401,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setSelectedPhoto(photo)}
-                  className="overflow-hidden rounded-2xl bg-slate-200 group relative text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                  className="overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 group relative text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
                 >
                   <img
                     src={photo.src}
@@ -408,7 +439,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl"
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl"
             >
               <div className="relative">
                 <img
@@ -429,8 +460,12 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                 </motion.button>
               </div>
               <div className="p-5">
-                <h4 className="font-bold text-slate-900 text-base">{selectedPhoto.title}</h4>
-                <p className="text-sm text-slate-600 mt-1">{selectedPhoto.alt}</p>
+                <h4 className="font-bold text-slate-900 dark:text-white text-base">
+                  {selectedPhoto.title}
+                </h4>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                  {selectedPhoto.alt}
+                </p>
               </div>
             </motion.div>
           </motion.div>

@@ -35,28 +35,34 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
   };
 
   return (
-    <section id="faq" className="py-24 bg-white border-t border-slate-200">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+    <section
+      id="faq"
+      className="py-24 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors duration-200"
+    >
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           {/* Left Intro Column */}
           <ScrollReveal className="lg:col-span-4 lg:sticky lg:top-28">
-            <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
+            <span className="text-bimbing-blue dark:text-sky-400 font-bold text-sm tracking-wider uppercase">
               Frequently Asked Questions
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 leading-tight">
               Pertanyaan Seputar BIMBING
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-4 leading-relaxed text-justify">
               Temukan jawaban lengkap mengenai program, metode personal mentoring, pelaksanaan
               online dan tatap muka, serta alur pendaftaran di BIMBING.
             </p>
 
-            <div className="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
-              <h3 className="text-sm font-bold text-slate-900 mb-2">
+            <div className="mt-8 p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2">
                 Butuh informasi lebih lanjut?
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                Kunjungi kanal resmi <span className="font-semibold text-slate-800">bimbing.my.id</span>{" "}
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4 text-justify">
+                Kunjungi kanal resmi{" "}
+                <span className="font-semibold text-slate-800 dark:text-slate-100">
+                  bimbing.my.id
+                </span>{" "}
                 atau hubungi tim kami untuk konsultasi program yang paling sesuai.
               </p>
               <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
@@ -73,7 +79,7 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
                   href="#contact"
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.96 }}
-                  className="w-full text-center px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                  className="w-full text-center px-4 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
                 >
                   Hubungi Kontak Resmi
                 </motion.a>
@@ -83,7 +89,6 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
 
           {/* Right Accordion Column */}
           <div className="lg:col-span-8">
-            {/* Category Filter Tabs */}
             <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter kategori FAQ">
               {FAQ_CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;
@@ -97,7 +102,7 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
                     className={`relative px-4 py-2.5 rounded-full text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue ${
                       isActive
                         ? "text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
                     }`}
                   >
                     {isActive && (
@@ -113,7 +118,6 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
               })}
             </div>
 
-            {/* FAQ List */}
             <div className="space-y-3" id="faq-list">
               <AnimatePresence initial={false}>
                 {visibleFaqs.map((item) => {
@@ -126,8 +130,10 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ type: "spring", visualDuration: 0.22, bounce: 0.1 }}
-                      className={`rounded-2xl border border-slate-200 transition-colors ${
-                        isOpen ? "bg-slate-50/70" : "bg-white"
+                      className={`rounded-2xl border border-slate-200 dark:border-slate-800 transition-colors ${
+                        isOpen
+                          ? "bg-slate-50/70 dark:bg-slate-800/80"
+                          : "bg-white dark:bg-slate-900"
                       }`}
                     >
                       <motion.button
@@ -139,16 +145,16 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
                         className="w-full flex items-center justify-between gap-4 p-5 text-left rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
                       >
                         <span className="flex items-start gap-3.5">
-                          <span className="text-xs font-extrabold text-bimbing-blue bg-blue-100 px-2.5 py-1 rounded-lg shrink-0 mt-0.5">
+                          <span className="text-xs font-extrabold text-bimbing-blue dark:text-sky-300 bg-blue-100 dark:bg-blue-950 px-2.5 py-1 rounded-lg shrink-0 mt-0.5">
                             {item.number}
                           </span>
-                          <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                          <span className="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-snug">
                             {item.question}
                           </span>
                         </span>
                         <ChevronDownIcon
-                          className={`w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 ${
-                            isOpen ? "rotate-180 text-bimbing-blue" : ""
+                          className={`w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200 shrink-0 ${
+                            isOpen ? "rotate-180 text-bimbing-blue dark:text-sky-400" : ""
                           }`}
                         />
                       </motion.button>
@@ -164,14 +170,14 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
                             transition={{ type: "spring", visualDuration: 0.24, bounce: 0.05 }}
                             style={{ overflow: "hidden" }}
                           >
-                            <p className="px-5 pb-5 pl-14 text-sm text-slate-600 leading-relaxed">
+                            <p className="px-5 pb-5 pl-14 text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
                               {item.hasLink ? (
                                 <>
                                   Informasi mengenai program, layanan pendampingan, serta kegiatan
                                   BIMBING dapat diperoleh melalui website resmi{" "}
                                   <a
                                     href="https://bimbing.my.id"
-                                    className="font-semibold text-bimbing-blue hover:underline"
+                                    className="font-semibold text-bimbing-blue dark:text-sky-400 hover:underline"
                                   >
                                     bimbing.my.id
                                   </a>

@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import type { ProgramName } from "@/data/bimbing";
-import { ChevronDownIcon, CloseIcon, MenuIcon } from "./Icons";
+import { ChevronDownIcon, CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
+import { useTheme } from "./ThemeProvider";
 
 interface NavbarProps {
   onOpenRegister: (program: ProgramName) => void;
@@ -16,6 +17,9 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const { theme, mounted, toggleTheme } = useTheme();
+  const isDark = mounted && theme === "dark";
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -57,8 +61,10 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
   return (
     <header
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b transition-shadow duration-200 ${
-        scrolled ? "border-slate-200 shadow-sm" : "border-slate-200/80"
+      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-950/90 backdrop-blur-md border-b transition-colors duration-200 ${
+        scrolled
+          ? "border-slate-200 dark:border-slate-800 shadow-sm"
+          : "border-slate-200/80 dark:border-slate-800/80"
       }`}
     >
       {/* Scroll progress indicator */}
@@ -67,14 +73,14 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
         className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-bimbing-sky via-bimbing-blue to-bimbing-yellow pointer-events-none"
         aria-hidden="true"
       />
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <motion.a
             href="#home"
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
-            className="h-14 sm:h-16 overflow-hidden flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bimbing-blue"
+            className="h-14 sm:h-16 overflow-hidden flex items-center rounded-xl dark:bg-white dark:px-2.5 dark:my-2 dark:h-12 sm:dark:h-14 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bimbing-blue"
             aria-label="Beranda BIMBING"
           >
             <img
@@ -88,14 +94,14 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-700"
+            className="hidden md:flex items-center space-x-5 text-sm font-semibold text-slate-700 dark:text-slate-200"
             aria-label="Navigasi utama"
           >
             <motion.a
               href="#home"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
-              className="py-2 px-1 hover:text-bimbing-blue rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="py-2 px-1 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               Home
             </motion.a>
@@ -109,12 +115,12 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                 onClick={() => toggleDropdown("tentang")}
                 aria-expanded={openDropdown === "tentang"}
                 aria-controls="menu-tentang"
-                className="flex items-center gap-1.5 hover:text-bimbing-blue py-2 px-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                className="flex items-center gap-1.5 hover:text-bimbing-blue dark:hover:text-sky-400 py-2 px-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
               >
                 <span>Tentang BIMBING</span>
                 <ChevronDownIcon
-                  className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                    openDropdown === "tentang" ? "rotate-180 text-bimbing-blue" : ""
+                  className={`w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${
+                    openDropdown === "tentang" ? "rotate-180 text-bimbing-blue dark:text-sky-400" : ""
                   }`}
                 />
               </motion.button>
@@ -126,7 +132,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
                     transition={{ type: "spring", visualDuration: 0.18, bounce: 0.2 }}
-                    className="absolute left-0 mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-lg py-2"
+                    className="absolute left-0 mt-1 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-2"
                   >
                     {[
                       { href: "#profil", label: "Profil BIMBING" },
@@ -139,7 +145,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenDropdown(null)}
-                        className="block px-4 py-2.5 hover:bg-slate-50 hover:text-bimbing-blue transition-colors"
+                        className="block px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
                       >
                         {item.label}
                       </a>
@@ -153,7 +159,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
               href="#mentors"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
-              className="py-2 px-1 hover:text-bimbing-blue rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="py-2 px-1 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               Experts &amp; Leaders
             </motion.a>
@@ -167,12 +173,12 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                 onClick={() => toggleDropdown("media")}
                 aria-expanded={openDropdown === "media"}
                 aria-controls="menu-media"
-                className="flex items-center gap-1.5 hover:text-bimbing-blue py-2 px-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                className="flex items-center gap-1.5 hover:text-bimbing-blue dark:hover:text-sky-400 py-2 px-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
               >
                 <span>Pusat Media</span>
                 <ChevronDownIcon
-                  className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                    openDropdown === "media" ? "rotate-180 text-bimbing-blue" : ""
+                  className={`w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${
+                    openDropdown === "media" ? "rotate-180 text-bimbing-blue dark:text-sky-400" : ""
                   }`}
                 />
               </motion.button>
@@ -184,7 +190,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
                     transition={{ type: "spring", visualDuration: 0.18, bounce: 0.2 }}
-                    className="absolute left-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg py-2"
+                    className="absolute left-0 mt-1 w-52 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-2"
                   >
                     {[
                       { href: "#video", label: "Video Pengenalan" },
@@ -197,7 +203,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenDropdown(null)}
-                        className="block px-4 py-2.5 hover:bg-slate-50 hover:text-bimbing-blue transition-colors"
+                        className="block px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
                       >
                         {item.label}
                       </a>
@@ -211,10 +217,24 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
               href="#faq"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
-              className="py-2 px-1 hover:text-bimbing-blue rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="py-2 px-1 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               FAQ
             </motion.a>
+
+            {/* Dark Mode Toggle Button */}
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.92 }}
+              onClick={toggleTheme}
+              aria-pressed={isDark}
+              aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+              title={isDark ? "Mode Terang" : "Mode Gelap"}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+            >
+              {isDark ? <SunIcon className="w-5 h-5" /> : <MoonIcon className="w-5 h-5" />}
+            </motion.button>
 
             {/* Dropdown: Daftar Sekarang */}
             <div className="relative">
@@ -242,7 +262,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
                     transition={{ type: "spring", visualDuration: 0.18, bounce: 0.2 }}
-                    className="absolute right-0 mt-1 w-64 bg-white border border-slate-200 rounded-xl shadow-lg py-2"
+                    className="absolute right-0 mt-1 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-2"
                   >
                     <motion.button
                       type="button"
@@ -251,14 +271,14 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                         setOpenDropdown(null);
                         onOpenRegister("BIMBING STUDY");
                       }}
-                      className="w-full text-left px-4 py-2.5 hover:bg-sky-50 text-slate-800 hover:text-bimbing-blue transition-colors"
+                      className="w-full text-left px-4 py-2.5 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
                     >
-                      <span className="font-bold text-xs block text-bimbing-skyDark">
+                      <span className="font-bold text-xs block text-bimbing-skyDark dark:text-sky-400">
                         Siswa SMA/SMK &amp; Gap Year
                       </span>
                       BIMBING STUDY
                     </motion.button>
-                    <div className="border-t border-slate-100 my-1" />
+                    <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.98 }}
@@ -266,9 +286,9 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                         setOpenDropdown(null);
                         onOpenRegister("BIMBING CAREER");
                       }}
-                      className="w-full text-left px-4 py-2.5 hover:bg-blue-50 text-slate-800 hover:text-bimbing-blue transition-colors"
+                      className="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
                     >
-                      <span className="font-bold text-xs block text-bimbing-blue">
+                      <span className="font-bold text-xs block text-bimbing-blue dark:text-sky-400">
                         Mahasiswa Akhir &amp; Lulusan Baru
                       </span>
                       BIMBING CAREER
@@ -279,8 +299,19 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
             </div>
           </nav>
 
-          {/* Mobile Hamburger Button */}
-          <div className="md:hidden flex items-center">
+          {/* Mobile Controls: Theme Toggle + Hamburger */}
+          <div className="md:hidden flex items-center gap-2">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              onClick={toggleTheme}
+              aria-pressed={isDark}
+              aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+            >
+              {isDark ? <SunIcon className="w-5 h-5" /> : <MoonIcon className="w-5 h-5" />}
+            </motion.button>
+
             <motion.button
               type="button"
               whileTap={{ scale: 0.94 }}
@@ -288,7 +319,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
               aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 hover:text-bimbing-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-bimbing-blue dark:hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               {mobileOpen ? <CloseIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
             </motion.button>
@@ -306,19 +337,19 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ type: "spring", visualDuration: 0.24, bounce: 0.1 }}
             style={{ overflow: "hidden" }}
-            className="md:hidden bg-white border-b border-slate-200"
+            className="md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
           >
             <div className="px-6 py-4 space-y-3">
               <a
                 href="#home"
-                className="block font-semibold text-slate-700 py-2"
+                className="block font-semibold text-slate-700 dark:text-slate-200 py-2"
                 onClick={() => setMobileOpen(false)}
               >
                 Home
               </a>
 
               <div className="space-y-1">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Tentang BIMBING
                 </span>
                 {[
@@ -331,7 +362,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="block pl-3 py-1.5 text-sm font-medium text-slate-700 hover:text-bimbing-blue"
+                    className="block pl-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-bimbing-blue dark:hover:text-sky-400"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}
@@ -341,14 +372,14 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
 
               <a
                 href="#mentors"
-                className="block font-semibold text-slate-700 py-2"
+                className="block font-semibold text-slate-700 dark:text-slate-200 py-2"
                 onClick={() => setMobileOpen(false)}
               >
                 Experts &amp; Leaders
               </a>
 
               <div className="space-y-1">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Pusat Media
                 </span>
                 {[
@@ -361,7 +392,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="block pl-3 py-1.5 text-sm font-medium text-slate-700 hover:text-bimbing-blue"
+                    className="block pl-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-bimbing-blue dark:hover:text-sky-400"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}
@@ -371,7 +402,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
 
               <a
                 href="#faq"
-                className="block font-semibold text-slate-700 py-2"
+                className="block font-semibold text-slate-700 dark:text-slate-200 py-2"
                 onClick={() => setMobileOpen(false)}
               >
                 FAQ

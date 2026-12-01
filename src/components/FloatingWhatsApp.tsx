@@ -55,14 +55,17 @@ export function FloatingWhatsApp() {
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ type: "spring", visualDuration: 0.22, bounce: 0.2 }}
             style={{ transformOrigin: "bottom right" }}
-            className="w-[min(calc(100vw-2.5rem),20rem)] bg-white rounded-2xl border border-slate-200 shadow-xl p-5"
+            className="w-[min(calc(100vw-2.5rem),20rem)] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl p-5"
           >
             <div className="flex items-start justify-between gap-3 mb-3">
               <div>
-                <p id="wa-popover-title" className="text-sm font-extrabold text-slate-900">
+                <p
+                  id="wa-popover-title"
+                  className="text-sm font-extrabold text-slate-900 dark:text-white"
+                >
                   Hubungi Tim BIMBING
                 </p>
-                <p className="text-xs text-slate-600 mt-0.5">
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 text-justify">
                   Pilih topik untuk langsung terhubung ke WhatsApp.
                 </p>
               </div>
@@ -71,7 +74,7 @@ export function FloatingWhatsApp() {
                 whileTap={{ scale: 0.92 }}
                 onClick={() => setOpen(false)}
                 aria-label="Tutup menu WhatsApp"
-                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
               >
                 <CloseIcon className="w-4 h-4" />
               </motion.button>
@@ -84,10 +87,10 @@ export function FloatingWhatsApp() {
                 rel="noopener noreferrer"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 text-xs font-bold text-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 hover:border-sky-300 text-xs font-bold text-slate-800 dark:text-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
               >
                 <span>Tanya BIMBING STUDY</span>
-                <ExternalLinkIcon className="w-3.5 h-3.5 text-bimbing-skyDark" />
+                <ExternalLinkIcon className="w-3.5 h-3.5 text-bimbing-skyDark dark:text-sky-400" />
               </motion.a>
 
               <motion.a
@@ -96,10 +99,10 @@ export function FloatingWhatsApp() {
                 rel="noopener noreferrer"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-xs font-bold text-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 hover:border-blue-300 text-xs font-bold text-slate-800 dark:text-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
               >
                 <span>Tanya BIMBING CAREER</span>
-                <ExternalLinkIcon className="w-3.5 h-3.5 text-bimbing-blue" />
+                <ExternalLinkIcon className="w-3.5 h-3.5 text-bimbing-blue dark:text-sky-400" />
               </motion.a>
 
               <motion.a

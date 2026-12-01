@@ -9,9 +9,9 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-slate-900 text-slate-300 pt-16 pb-24 sm:pb-16 border-t border-slate-800"
+      className="bg-slate-900 dark:bg-slate-950 text-slate-300 pt-16 pb-24 sm:pb-16 border-t border-slate-800 transition-colors duration-200"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           <div className="md:col-span-2">
             {/* White container preserves full-color BIMBING logo without white-box invert bug */}
@@ -28,7 +28,7 @@ export function Footer() {
                 className="h-14 sm:h-16 w-auto object-contain scale-125"
               />
             </a>
-            <p className="text-sm text-slate-300 max-w-md leading-relaxed mb-5">
+            <p className="text-sm text-slate-300 max-w-md leading-relaxed mb-5 text-justify">
               Platform pendampingan personal untuk persiapan masuk perguruan tinggi dan kesiapan
               memasuki dunia kerja. Jangan Bimbang, Kita Bimbing.
             </p>

@@ -55,7 +55,7 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4"
         >
           <motion.div
             initial={{ opacity: 0, y: 14, scale: 0.96 }}
@@ -63,28 +63,28 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
             exit={{ opacity: 0, y: 10, scale: 0.96 }}
             transition={{ type: "spring", visualDuration: 0.24, bounce: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-md w-full p-7 sm:p-8 shadow-2xl relative"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-7 sm:p-8 shadow-2xl relative"
           >
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={onClose}
               aria-label="Tutup formulir pendaftaran"
-              className="absolute top-4 right-4 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="absolute top-4 right-4 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               <CloseIcon className="w-5 h-5" />
             </motion.button>
 
-            <span className="text-xs font-bold text-bimbing-blue uppercase tracking-wider">
+            <span className="text-xs font-bold text-bimbing-blue dark:text-sky-400 uppercase tracking-wider">
               Formulir Pendaftaran
             </span>
             <h2
-              className="text-xl font-extrabold text-slate-900 mt-1 mb-2"
+              className="text-xl font-extrabold text-slate-900 dark:text-white mt-1 mb-2"
               id="modal-program-title"
             >
               Daftar {program}
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 text-justify">
               Isi data singkat berikut agar tim BIMBING dapat menghubungimu untuk informasi jadwal,
               biaya, dan langkah pendaftaran selanjutnya.
             </p>
@@ -94,7 +94,7 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                 <div>
                   <label
                     htmlFor="form-program"
-                    className="block text-xs font-bold text-slate-700 mb-1"
+                    className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1"
                   >
                     Pilihan Program
                   </label>
@@ -102,7 +102,7 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                     id="form-program"
                     value={program}
                     onChange={(e) => setProgram(e.target.value as ProgramName)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900"
                   >
                     <option value="BIMBING STUDY">
                       BIMBING STUDY (Siswa SMA/SMK &amp; Gap Year)
@@ -116,7 +116,7 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                 <div>
                   <label
                     htmlFor="form-nama"
-                    className="block text-xs font-bold text-slate-700 mb-1"
+                    className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1"
                   >
                     Nama Lengkap
                   </label>
@@ -127,14 +127,14 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                     value={nama}
                     onChange={(e) => setNama(e.target.value)}
                     placeholder="Nama lengkap Anda"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="form-wa"
-                    className="block text-xs font-bold text-slate-700 mb-1"
+                    className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1"
                   >
                     Nomor WhatsApp Aktif
                   </label>
@@ -145,14 +145,14 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
                     placeholder="08xxxxxxxxxx"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="form-instansi"
-                    className="block text-xs font-bold text-slate-700 mb-1"
+                    className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1"
                   >
                     Asal Sekolah / Universitas
                   </label>
@@ -163,7 +163,7 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                     value={instansi}
                     onChange={(e) => setInstansi(e.target.value)}
                     placeholder="Nama sekolah atau universitas"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900"
                   />
                 </div>
 
@@ -184,11 +184,13 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                 role="status"
                 aria-live="polite"
               >
-                <div className="w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400 flex items-center justify-center mx-auto">
                   <CheckIcon className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-extrabold text-slate-900">Data Pendaftaran Diterima</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                  Data Pendaftaran Diterima
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
                   Terima kasih, {nama.trim()}. Pilihan program {program} sudah tercatat. Silakan
                   konfirmasi via WhatsApp untuk info jadwal dan proses selanjutnya.
                 </p>
@@ -208,7 +210,7 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
                     type="button"
                     whileTap={{ scale: 0.97 }}
                     onClick={onClose}
-                    className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs"
+                    className="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold rounded-xl text-xs"
                   >
                     Tutup
                   </motion.button>
