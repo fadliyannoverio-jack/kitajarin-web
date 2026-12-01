@@ -74,15 +74,15 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
             href="#home"
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bimbing-blue"
+            className="h-14 sm:h-16 overflow-hidden flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bimbing-blue"
             aria-label="Beranda BIMBING"
           >
             <img
               src="/images/logo.png"
               alt="Logo BIMBING"
-              width={132}
-              height={44}
-              className="h-11 w-auto object-contain"
+              width={216}
+              height={96}
+              className="h-20 sm:h-24 w-auto object-contain scale-125"
             />
           </motion.a>
 

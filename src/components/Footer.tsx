@@ -18,14 +18,14 @@ export function Footer() {
             <a
               href="#home"
               aria-label="Kembali ke atas"
-              className="inline-flex items-center bg-white px-4 py-2.5 rounded-2xl shadow-sm mb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="inline-flex items-center overflow-hidden bg-white px-4 py-2 rounded-2xl shadow-sm mb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <img
                 src="/images/logo.png"
                 alt="Logo BIMBING"
-                width={180}
-                height={60}
-                className="h-12 sm:h-14 w-auto object-contain"
+                width={200}
+                height={72}
+                className="h-14 sm:h-16 w-auto object-contain scale-125"
               />
             </a>
             <p className="text-sm text-slate-300 max-w-md leading-relaxed mb-5">
