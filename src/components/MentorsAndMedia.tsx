@@ -10,23 +10,36 @@ interface MentorsAndMediaProps {
   onOpenRegister: (program: ProgramName) => void;
 }
 
+function getInitials(name: string) {
+  return name
+    .split(",")[0]
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
 export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
   const [selectedPhoto, setSelectedPhoto] = useState<(typeof GALLERY_ITEMS)[number] | null>(null);
   const [expandedArticle, setExpandedArticle] = useState<"press" | "edu" | null>(null);
+  const [failedAvatars, setFailedAvatars] = useState<Record<string, boolean>>({});
 
   return (
     <>
       {/* Mentors Section */}
       <section id="mentors" className="py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
-              Tim Mentor
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
-              Mentor Pendamping Program
-            </h2>
-            <p className="text-slate-600 text-sm mt-3 leading-relaxed">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
+                Tim Mentor
+              </span>
+              <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
+                Mentor Pendamping Program
+              </h2>
+            </div>
+            <p className="text-slate-600 text-sm max-w-xl leading-relaxed">
               Para mentor berperan memberi arahan, membantu memahami materi, memberi masukan dan
               evaluasi, serta membuka ruang diskusi selama program berlangsung.
             </p>
@@ -36,34 +49,45 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
             {MENTORS.map((mentor, idx) => (
               <ScrollReveal key={mentor.name} delay={idx * 0.08} className="flex">
                 <div className="w-full bg-slate-50 rounded-2xl p-7 text-center border border-slate-200 flex flex-col justify-between">
-                <div>
-                  <img
-                    src={mentor.image}
-                    alt={`Foto profil ${mentor.name}`}
-                    width={112}
-                    height={112}
-                    loading="lazy"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (target.src !== mentor.fallback) {
-                        target.src = mentor.fallback;
-                      }
-                    }}
-                    className={`w-28 h-28 rounded-full mx-auto object-cover border-4 mb-4 ${mentor.borderClass}`}
-                  />
-                  <h3 className="font-extrabold text-slate-900 text-lg">{mentor.name}</h3>
-                  <span className={`text-xs font-semibold block mb-3 ${mentor.roleClass}`}>
-                    {mentor.role}
-                  </span>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">{mentor.bio}</p>
-                </div>
-                <div>
-                  <span
-                    className={`inline-block px-3 py-1 text-xs font-bold rounded-full ${mentor.tagClass}`}
-                  >
-                    {mentor.tag}
-                  </span>
-                </div>
+                  <div>
+                    {failedAvatars[mentor.name] ? (
+                      <div
+                        aria-label={`Inisial ${mentor.name}`}
+                        className={`w-28 h-28 rounded-full mx-auto bg-slate-200 text-slate-800 font-extrabold text-2xl flex items-center justify-center border-4 mb-4 ${mentor.borderClass}`}
+                      >
+                        {getInitials(mentor.name)}
+                      </div>
+                    ) : (
+                      <img
+                        src={mentor.image}
+                        alt={`Foto profil ${mentor.name}`}
+                        width={112}
+                        height={112}
+                        loading="lazy"
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          if (target.src !== mentor.fallback) {
+                            target.src = mentor.fallback;
+                          } else {
+                            setFailedAvatars((prev) => ({ ...prev, [mentor.name]: true }));
+                          }
+                        }}
+                        className={`w-28 h-28 rounded-full mx-auto object-cover border-4 mb-4 ${mentor.borderClass}`}
+                      />
+                    )}
+                    <h3 className="font-extrabold text-slate-900 text-lg">{mentor.name}</h3>
+                    <span className={`text-xs font-semibold block mb-3 ${mentor.roleClass}`}>
+                      {mentor.role}
+                    </span>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-5">{mentor.bio}</p>
+                  </div>
+                  <div>
+                    <span
+                      className={`inline-block px-3 py-1 text-xs font-bold rounded-full ${mentor.tagClass}`}
+                    >
+                      {mentor.tag}
+                    </span>
+                  </div>
                 </div>
               </ScrollReveal>
             ))}
@@ -73,19 +97,21 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
 
       {/* Pusat Media */}
       <section id="pusat-media" className="py-24 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
-              Pusat Media Resmi
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-              Pusat Informasi &amp; Publikasi
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
+                Pusat Media Resmi
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                Pusat Informasi &amp; Publikasi
+              </h2>
+            </div>
+            <p className="text-slate-600 text-sm sm:text-base max-w-xl leading-relaxed">
               Rilis berita resmi, siaran pers, pengumuman pendaftaran, dan dokumentasi kegiatan
               BIMBING.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Pengumuman */}
           <div id="pengumuman" className="mb-12">

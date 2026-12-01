@@ -28,7 +28,7 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
     <>
       {/* Tentang Kami & Prinsip Pendampingan */}
       <section id="profil" className="py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <ScrollReveal>
               <span className="text-bimbing-skyDark font-bold text-sm tracking-wider uppercase">
@@ -81,14 +81,20 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
 
       {/* Visi & Misi */}
       <section id="visi-misi" className="py-20 bg-slate-100/70 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
-              Arah &amp; Komitmen
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
-              Visi &amp; Misi BIMBING
-            </h2>
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
+                Arah &amp; Komitmen
+              </span>
+              <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
+                Visi &amp; Misi BIMBING
+              </h2>
+            </div>
+            <p className="text-sm text-slate-600 max-w-xl leading-relaxed">
+              Landasan pendampingan BIMBING dalam membantu peserta memahami kemampuan diri dan
+              menyusun langkah persiapan yang terukur.
+            </p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -127,14 +133,20 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
 
       {/* Dua Program Layanan Utama */}
       <section className="py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-bimbing-skyDark font-bold text-sm tracking-wider uppercase">
-              Program Utama
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-              Dua Jalur Fokus Pendampingan
-            </h2>
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-bimbing-skyDark font-bold text-sm tracking-wider uppercase">
+                Program Utama
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                Dua Jalur Fokus Pendampingan
+              </h2>
+            </div>
+            <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+              Pilih jalur yang sesuai kebutuhan Anda, mulai dari persiapan masuk perguruan tinggi
+              hingga kesiapan menghadapi rekrutmen kerja.
+            </p>
           </ScrollReveal>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -148,63 +160,63 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
                       isSky ? "bg-sky-50/60 border-sky-200" : "bg-blue-50/60 border-blue-200"
                     }`}
                   >
-                  <div>
-                    <div className="flex justify-between items-start mb-6">
-                      <span
-                        className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold ${
-                          isSky ? "bg-sky-100 text-sky-900" : "bg-blue-100 text-blue-900"
+                    <div>
+                      <div className="flex justify-between items-start mb-6">
+                        <span
+                          className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold ${
+                            isSky ? "bg-sky-100 text-sky-900" : "bg-blue-100 text-blue-900"
+                          }`}
+                        >
+                          {program.code}
+                        </span>
+                        {isSky ? (
+                          <GraduationCapIcon className="w-8 h-8 text-bimbing-skyDark" />
+                        ) : (
+                          <BriefcaseIcon className="w-8 h-8 text-bimbing-blue" />
+                        )}
+                      </div>
+
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1.5">
+                        {program.name}
+                      </h3>
+                      <p
+                        className={`font-bold text-sm mb-4 ${
+                          isSky ? "text-bimbing-skyDark" : "text-bimbing-blue"
                         }`}
                       >
-                        {program.code}
-                      </span>
-                      {isSky ? (
-                        <GraduationCapIcon className="w-8 h-8 text-bimbing-skyDark" />
-                      ) : (
-                        <BriefcaseIcon className="w-8 h-8 text-bimbing-blue" />
-                      )}
+                        {program.subtitle}
+                      </p>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                        {program.description}
+                      </p>
+
+                      <div className="space-y-3 text-sm text-slate-700 font-medium mb-8 leading-relaxed">
+                        {program.bullets.map((bullet, bIdx) => (
+                          <div key={bIdx} className="flex items-start gap-2.5">
+                            <CheckCircleIcon
+                              className={`w-5 h-5 mt-0.5 shrink-0 ${
+                                isSky ? "text-bimbing-skyDark" : "text-bimbing-blue"
+                              }`}
+                            />
+                            <span>{bullet}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1.5">
-                      {program.name}
-                    </h3>
-                    <p
-                      className={`font-bold text-sm mb-4 ${
-                        isSky ? "text-bimbing-skyDark" : "text-bimbing-blue"
+                    <motion.button
+                      type="button"
+                      whileHover={{ y: -1 }}
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => onOpenRegister(program.name)}
+                      className={`w-full py-3.5 text-white font-bold rounded-xl shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                        isSky
+                          ? "bg-bimbing-skyDark hover:bg-sky-800 focus-visible:outline-bimbing-skyDark"
+                          : "bg-bimbing-blue hover:bg-blue-700 focus-visible:outline-bimbing-blue"
                       }`}
                     >
-                      {program.subtitle}
-                    </p>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                      {program.description}
-                    </p>
-
-                    <div className="space-y-3 text-sm text-slate-700 font-medium mb-8 leading-relaxed">
-                      {program.bullets.map((bullet, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5">
-                          <CheckCircleIcon
-                            className={`w-5 h-5 mt-0.5 shrink-0 ${
-                              isSky ? "text-bimbing-skyDark" : "text-bimbing-blue"
-                            }`}
-                          />
-                          <span>{bullet}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <motion.button
-                    type="button"
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => onOpenRegister(program.name)}
-                    className={`w-full py-3.5 text-white font-bold rounded-xl shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                      isSky
-                        ? "bg-bimbing-skyDark hover:bg-sky-800 focus-visible:outline-bimbing-skyDark"
-                        : "bg-bimbing-blue hover:bg-blue-700 focus-visible:outline-bimbing-blue"
-                    }`}
-                  >
-                    Daftar {program.name}
-                  </motion.button>
+                      Daftar {program.name}
+                    </motion.button>
                   </div>
                 </ScrollReveal>
               );
@@ -215,18 +227,21 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
 
       {/* Interactive Metode Pendampingan */}
       <section id="metode" className="py-24 bg-slate-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-sky-400 font-bold text-sm tracking-wider uppercase">
-              Metode Pendampingan
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-              Alur Personal Mentoring
-            </h2>
-            <p className="text-slate-300 mt-4 text-sm sm:text-base leading-relaxed">
-              Klik salah satu tahap di bawah untuk melihat detail proses pendampingan bersama mentor.
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-sky-400 font-bold text-sm tracking-wider uppercase">
+                Metode Pendampingan
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                Alur Personal Mentoring
+              </h2>
+            </div>
+            <p className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+              Klik salah satu tahap di bawah untuk melihat detail proses pendampingan bersama
+              mentor.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {MENTORING_STEPS.map((item, idx) => {
@@ -261,7 +276,6 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
             })}
           </div>
 
-          {/* Interactive Detail Panel */}
           <div className="mt-6 bg-slate-800/90 border border-slate-700 rounded-2xl p-6 sm:p-7">
             <AnimatePresence mode="wait">
               <motion.div

@@ -36,7 +36,7 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
 
   return (
     <section id="faq" className="py-24 bg-white border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           {/* Left Intro Column */}
           <ScrollReveal className="lg:col-span-4 lg:sticky lg:top-28">

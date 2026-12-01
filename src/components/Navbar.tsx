@@ -67,7 +67,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
         className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-bimbing-sky via-bimbing-blue to-bimbing-yellow pointer-events-none"
         aria-hidden="true"
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <motion.a

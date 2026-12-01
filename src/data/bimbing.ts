@@ -161,7 +161,7 @@ export const MENTORS = [
     tag: "LinkedIn & Personal Branding",
     image: "images/nadia.jpg",
     fallback:
-      "https://images.unsplash.com/photo-1580894732488-825528ca4c82?w=300&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&auto=format&fit=crop&q=80",
     borderClass: "border-amber-500",
     roleClass: "text-amber-700",
     tagClass: "bg-amber-100 text-amber-900",

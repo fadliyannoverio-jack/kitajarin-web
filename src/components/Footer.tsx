@@ -11,7 +11,7 @@ export function Footer() {
       id="contact"
       className="bg-slate-900 text-slate-300 pt-16 pb-24 sm:pb-16 border-t border-slate-800"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           <div className="md:col-span-2">
             {/* White container preserves full-color BIMBING logo without white-box invert bug */}
