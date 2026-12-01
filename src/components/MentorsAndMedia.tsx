@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { GALLERY_ITEMS, MENTORS, type ProgramName } from "@/data/bimbing";
 import { CloseIcon } from "./Icons";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface MentorsAndMediaProps {
   onOpenRegister: (program: ProgramName) => void;
@@ -18,7 +19,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
       {/* Mentors Section */}
       <section id="mentors" className="py-24 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
               Tim Mentor
             </span>
@@ -29,14 +30,12 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
               Para mentor berperan memberi arahan, membantu memahami materi, memberi masukan dan
               evaluasi, serta membuka ruang diskusi selama program berlangsung.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {MENTORS.map((mentor) => (
-              <div
-                key={mentor.name}
-                className="bg-slate-50 rounded-2xl p-7 text-center border border-slate-200 flex flex-col justify-between"
-              >
+            {MENTORS.map((mentor, idx) => (
+              <ScrollReveal key={mentor.name} delay={idx * 0.08} className="flex">
+                <div className="w-full bg-slate-50 rounded-2xl p-7 text-center border border-slate-200 flex flex-col justify-between">
                 <div>
                   <img
                     src={mentor.image}
@@ -65,7 +64,8 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                     {mentor.tag}
                   </span>
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

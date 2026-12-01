@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FAQ_CATEGORIES, FAQ_ITEMS, type FaqCategory, type ProgramName } from "@/data/bimbing";
 import { ChevronDownIcon } from "./Icons";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface FaqSectionProps {
   onOpenRegister: (program: ProgramName) => void;
@@ -38,7 +39,7 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           {/* Left Intro Column */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
+          <ScrollReveal className="lg:col-span-4 lg:sticky lg:top-28">
             <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
               Frequently Asked Questions
             </span>
@@ -78,7 +79,7 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
                 </motion.a>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Accordion Column */}
           <div className="lg:col-span-8">

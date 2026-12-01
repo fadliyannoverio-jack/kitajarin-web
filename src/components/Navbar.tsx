@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import type { ProgramName } from "@/data/bimbing";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "./Icons";
 
@@ -16,6 +16,12 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -55,6 +61,12 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
         scrolled ? "border-slate-200 shadow-sm" : "border-slate-200/80"
       }`}
     >
+      {/* Scroll progress indicator */}
+      <motion.div
+        style={{ scaleX, transformOrigin: "0% 50%" }}
+        className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-bimbing-sky via-bimbing-blue to-bimbing-yellow pointer-events-none"
+        aria-hidden="true"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}

@@ -14,6 +14,7 @@ import {
   CheckIcon,
   GraduationCapIcon,
 } from "./Icons";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface ProgramsAndMethodProps {
   onOpenRegister: (program: ProgramName) => void;
@@ -29,7 +30,7 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
       <section id="profil" className="py-24 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <ScrollReveal>
               <span className="text-bimbing-skyDark font-bold text-sm tracking-wider uppercase">
                 Tentang Kami
               </span>
@@ -52,9 +53,9 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
                   dipersiapkan dengan arahan yang jelas dan pendampingan yang tepat.&rdquo;
                 </p>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+            <ScrollReveal delay={0.1} className="bg-slate-50 p-8 rounded-2xl border border-slate-200">
               <h3 className="text-xl font-bold text-slate-900 mb-6">Prinsip Pendampingan Kami</h3>
               <div className="space-y-5">
                 {PRINCIPLES.map((item) => (
@@ -73,7 +74,7 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -81,17 +82,17 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
       {/* Visi & Misi */}
       <section id="visi-misi" className="py-20 bg-slate-100/70 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-bimbing-blue font-bold text-sm tracking-wider uppercase">
               Arah &amp; Komitmen
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
               Visi &amp; Misi BIMBING
             </h2>
-          </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 flex flex-col justify-between">
+            <ScrollReveal className="bg-white p-8 rounded-2xl border border-slate-200 flex flex-col justify-between">
               <div>
                 <h3 className="text-2xl font-bold text-slate-900 mb-3">Visi Kami</h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -103,9 +104,9 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
               <div className="mt-8 pt-5 border-t border-slate-100 text-xs text-bimbing-skyDark font-semibold">
                 Fokus pada kesiapan nyata peserta
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="bg-white p-8 rounded-2xl border border-slate-200">
+            <ScrollReveal delay={0.1} className="bg-white p-8 rounded-2xl border border-slate-200">
               <h3 className="text-2xl font-bold text-slate-900 mb-4">Misi Kami</h3>
               <ul className="space-y-3.5 text-sm text-slate-600 leading-relaxed">
                 {[
@@ -119,7 +120,7 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -127,26 +128,26 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
       {/* Dua Program Layanan Utama */}
       <section className="py-24 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-bimbing-skyDark font-bold text-sm tracking-wider uppercase">
               Program Utama
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
               Dua Jalur Fokus Pendampingan
             </h2>
-          </div>
+          </ScrollReveal>
 
           <div className="grid lg:grid-cols-2 gap-8">
-            {PROGRAMS.map((program) => {
+            {PROGRAMS.map((program, idx) => {
               const isSky = program.accent === "sky";
               return (
-                <div
-                  key={program.id}
-                  id={program.id}
-                  className={`p-8 sm:p-10 rounded-2xl border flex flex-col justify-between ${
-                    isSky ? "bg-sky-50/60 border-sky-200" : "bg-blue-50/60 border-blue-200"
-                  }`}
-                >
+                <ScrollReveal key={program.id} delay={idx * 0.1} className="flex">
+                  <div
+                    id={program.id}
+                    className={`w-full p-8 sm:p-10 rounded-2xl border flex flex-col justify-between ${
+                      isSky ? "bg-sky-50/60 border-sky-200" : "bg-blue-50/60 border-blue-200"
+                    }`}
+                  >
                   <div>
                     <div className="flex justify-between items-start mb-6">
                       <span
@@ -204,7 +205,8 @@ export function ProgramsAndMethod({ onOpenRegister }: ProgramsAndMethodProps) {
                   >
                     Daftar {program.name}
                   </motion.button>
-                </div>
+                  </div>
+                </ScrollReveal>
               );
             })}
           </div>
