@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { WHATSAPP_NUMBER } from "@/data/bimbing";
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/data/bimbing";
 import { InstagramIcon, MailIcon, WhatsAppIcon } from "./Icons";
 
 export function Footer() {
@@ -99,6 +99,17 @@ export function Footer() {
               </p>
               <p>
                 <strong>Email:</strong> halo.bimbing@gmail.com
+              </p>
+              <p>
+                <strong>WhatsApp:</strong>{" "}
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white underline underline-offset-2"
+                >
+                  {WHATSAPP_DISPLAY}
+                </a>
               </p>
               <p>
                 <strong>Website:</strong> bimbing.my.id

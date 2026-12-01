@@ -1,8 +1,8 @@
 export type ProgramName = "BIMBING STUDY" | "BIMBING CAREER";
 export type FaqCategory = "all" | "umum" | "program" | "pendaftaran";
 
-// TODO: Ganti WHATSAPP_NUMBER dengan nomor WhatsApp resmi BIMBING jika 6281234567890 masih placeholder
-export const WHATSAPP_NUMBER = "6281234567890";
+export const WHATSAPP_NUMBER = "6281319674736";
+export const WHATSAPP_DISPLAY = "0813-1967-4736";
 
 export const VIDEOS = [
   {
