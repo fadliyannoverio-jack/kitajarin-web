@@ -165,16 +165,15 @@ export const FEATURED_LEADERS: LeaderProfile[] = [
   },
 ];
 
-// TODO: Lengkapi nama dan bio resmi CEO & Co-Founder BIMBING sesuai konfirmasi tim
 export const BIMBING_FOUNDERS: LeaderProfile[] = [
   {
-    name: "CEO BIMBING (Nama menyusul)",
+    name: "Tyas Fatih Patria",
     role: "Chief Executive Officer (CEO) BIMBING",
     bio: "Memimpin visi, pengembangan program pendampingan pendidikan dan karier, serta kemitraan strategis BIMBING bagi pelajar dan lulusan baru.",
     image: "/images/experts/ceo-bimbing.jpg",
   },
   {
-    name: "Co-Founder BIMBING (Nama menyusul)",
+    name: "Violetta Evrosina Wullur",
     role: "Co-Founder BIMBING",
     bio: "Berperan dalam perancangan kurikulum personal mentoring, operasional pendampingan, dan kolaborasi bersama mentor serta mitra.",
     image: "/images/experts/co-founder-bimbing.jpg",
