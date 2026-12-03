@@ -11,14 +11,14 @@ export const VIDEOS = [
   {
     id: "Gv8qd40uoTY",
     embedUrl: "https://www.youtube.com/embed/Gv8qd40uoTY?rel=0",
-    title: "Video Pengenalan BIMBING",
-    description: "Gambaran pendampingan dan dua program utama BIMBING.",
+    title: "Get to Know BIMBING",
+    description: "Mengenal layanan pendampingan dan dua program utama BIMBING.",
   },
   {
     id: "yW6aWd_W6iI",
     embedUrl: "https://www.youtube.com/embed/yW6aWd_W6iI?rel=0",
-    title: "Video Pengenalan Website BIMBING",
-    description: "Panduan mengenal fitur dan informasi di website bimbing.my.id.",
+    title: "Video News Release (VNR)",
+    description: "Rilis berita video resmi pengenalan platform dan website bimbing.my.id.",
   },
 ] as const;
 

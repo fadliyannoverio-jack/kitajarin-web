@@ -126,14 +126,14 @@ export function Footer() {
                 <strong>Website:</strong> bimbing.my.id
               </p>
               <p>
-                <strong>Kampus Mitra:</strong> Universitas Pembangunan Jaya
+                <strong>Alamat:</strong> Universitas Pembangunan Jaya (UPJ)
               </p>
             </div>
           </div>
         </div>
 
         <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-300 gap-2">
-          <p>&copy; 2026 BIMBING (PT Bimbing Edukasi Nusantara). All rights reserved.</p>
+          <p>&copy; 2026 BIMBING (PT Kita Bimbing Bersama). All rights reserved.</p>
           <p>Tugas Besar: Media Releases &amp; Centres (Dosen Pengampu: Bu Reni Dyanasari)</p>
         </div>
       </div>
