@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { WHATSAPP_NUMBER, type ProgramName } from "@/data/bimbing";
-import { CheckIcon, CloseIcon, WhatsAppIcon } from "./Icons";
+import { CheckIcon, ChevronDownIcon, CloseIcon, WhatsAppIcon } from "./Icons";
 
 interface RegisterModalProps {
   isOpen: boolean;
@@ -11,15 +11,35 @@ interface RegisterModalProps {
   onClose: () => void;
 }
 
+const PROGRAM_OPTIONS: Array<{
+  value: ProgramName;
+  title: string;
+  subtitle: string;
+}> = [
+  {
+    value: "BIMBING STUDY",
+    title: "BIMBING STUDY",
+    subtitle: "Siswa SMA/SMK & Gap Year",
+  },
+  {
+    value: "BIMBING CAREER",
+    title: "BIMBING CAREER",
+    subtitle: "Mahasiswa Akhir & Lulusan Baru",
+  },
+];
+
 export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModalProps) {
   const [program, setProgram] = useState<ProgramName>(initialProgram);
+  const [programMenuOpen, setProgramMenuOpen] = useState(false);
   const [nama, setNama] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [instansi, setInstansi] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setProgram(initialProgram);
+    setProgramMenuOpen(false);
     setSubmitted(false);
   }, [initialProgram, isOpen]);
 
@@ -27,17 +47,33 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        if (programMenuOpen) {
+          setProgramMenuOpen(false);
+        } else {
+          onClose();
+        }
+      }
+    };
+    const onOutsideClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setProgramMenuOpen(false);
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, onClose]);
+    document.addEventListener("mousedown", onOutsideClick);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onOutsideClick);
+    };
+  }, [isOpen, programMenuOpen, onClose]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitted(true);
   };
+
+  const selectedOption =
+    PROGRAM_OPTIONS.find((opt) => opt.value === program) ?? PROGRAM_OPTIONS[0];
 
   const waMessage = `Halo tim BIMBING, saya ${nama.trim()} (${instansi.trim()}) ingin mendaftar program ${program}.`;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
@@ -91,26 +127,89 @@ export function RegisterModal({ isOpen, initialProgram, onClose }: RegisterModal
 
             {!submitted ? (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label
-                    htmlFor="form-program"
-                    className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1"
+                {/* Custom Styled Dropdown-List for Pilihan Program */}
+                <div ref={dropdownRef} className="relative">
+                  <span
+                    id="form-program-label"
+                    className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5"
                   >
                     Pilihan Program
-                  </label>
-                  <select
+                  </span>
+                  <motion.button
+                    type="button"
                     id="form-program"
-                    value={program}
-                    onChange={(e) => setProgram(e.target.value as ProgramName)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-bimbing-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900"
+                    whileTap={{ scale: 0.99 }}
+                    onClick={() => setProgramMenuOpen((prev) => !prev)}
+                    aria-labelledby="form-program-label"
+                    aria-haspopup="listbox"
+                    aria-expanded={programMenuOpen}
+                    aria-controls="form-program-listbox"
+                    className={`w-full px-4 py-2.5 rounded-xl border bg-white dark:bg-slate-800 text-left flex items-center justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue ${
+                      programMenuOpen
+                        ? "border-bimbing-blue dark:border-sky-400 ring-2 ring-blue-100 dark:ring-blue-900/60"
+                        : "border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
+                    }`}
                   >
-                    <option value="BIMBING STUDY">
-                      BIMBING STUDY (Siswa SMA/SMK &amp; Gap Year)
-                    </option>
-                    <option value="BIMBING CAREER">
-                      BIMBING CAREER (Mahasiswa Akhir &amp; Lulusan Baru)
-                    </option>
-                  </select>
+                    <div>
+                      <span className="block text-xs font-extrabold text-slate-900 dark:text-white">
+                        {selectedOption.title}
+                      </span>
+                      <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        {selectedOption.subtitle}
+                      </span>
+                    </div>
+                    <ChevronDownIcon
+                      className={`w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200 shrink-0 ${
+                        programMenuOpen ? "rotate-180 text-bimbing-blue dark:text-sky-400" : ""
+                      }`}
+                    />
+                  </motion.button>
+
+                  <AnimatePresence>
+                    {programMenuOpen && (
+                      <motion.ul
+                        id="form-program-listbox"
+                        role="listbox"
+                        aria-labelledby="form-program-label"
+                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                        transition={{ type: "spring", visualDuration: 0.18, bounce: 0.15 }}
+                        className="absolute left-0 right-0 mt-1.5 z-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl p-1.5 space-y-1"
+                      >
+                        {PROGRAM_OPTIONS.map((opt) => {
+                          const isSelected = opt.value === program;
+                          return (
+                            <li key={opt.value} role="option" aria-selected={isSelected}>
+                              <motion.button
+                                type="button"
+                                whileTap={{ scale: 0.98 }}
+                                onClick={() => {
+                                  setProgram(opt.value);
+                                  setProgramMenuOpen(false);
+                                }}
+                                className={`w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition-colors ${
+                                  isSelected
+                                    ? "bg-blue-50 dark:bg-blue-950/70 text-bimbing-blue dark:text-sky-300"
+                                    : "text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700/70"
+                                }`}
+                              >
+                                <div>
+                                  <span className="block text-xs font-extrabold">{opt.title}</span>
+                                  <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                    {opt.subtitle}
+                                  </span>
+                                </div>
+                                {isSelected && (
+                                  <CheckIcon className="w-4 h-4 text-bimbing-blue dark:text-sky-400 shrink-0" />
+                                )}
+                              </motion.button>
+                            </li>
+                          );
+                        })}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 <div>

@@ -130,10 +130,10 @@ export function FaqSection({ onOpenRegister }: FaqSectionProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ type: "spring", visualDuration: 0.22, bounce: 0.1 }}
-                      className={`rounded-2xl border border-slate-200 dark:border-slate-800 transition-colors ${
+                      className={`rounded-2xl border transition-all ${
                         isOpen
-                          ? "bg-slate-50/70 dark:bg-slate-800/80"
-                          : "bg-white dark:bg-slate-900"
+                          ? "border-bimbing-blue/40 dark:border-sky-500/40 bg-slate-50/70 dark:bg-slate-800/80 shadow-sm"
+                          : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700"
                       }`}
                     >
                       <motion.button

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import type { ProgramName } from "@/data/bimbing";
-import { ChevronDownIcon, CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
+import { ArrowRightIcon, ChevronDownIcon, CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 import { useTheme } from "./ThemeProvider";
 
 interface NavbarProps {
@@ -11,10 +11,28 @@ interface NavbarProps {
 }
 
 type DropdownId = "tentang" | "media" | "daftar" | null;
+type MobileSectionId = "tentang" | "media" | null;
+
+const TENTANG_ITEMS = [
+  { href: "#profil", label: "Profil BIMBING", desc: "Latar belakang & prinsip" },
+  { href: "#visi-misi", label: "Visi & Misi", desc: "Arah & komitmen pendampingan" },
+  { href: "#study", label: "BIMBING STUDY", desc: "Persiapan perguruan tinggi" },
+  { href: "#career", label: "BIMBING CAREER", desc: "Persiapan dunia kerja" },
+  { href: "#metode", label: "Metode Pendampingan", desc: "Alur 5 tahap mentoring" },
+] as const;
+
+const MEDIA_ITEMS = [
+  { href: "#video", label: "Video Pengenalan", desc: "Get to Know BIMBING & VNR" },
+  { href: "#pengumuman", label: "Pengumuman", desc: "Info batch pendaftaran" },
+  { href: "#siaran-pers", label: "Siaran Pers", desc: "Rilis resmi media" },
+  { href: "#galeri", label: "Galeri Kegiatan", desc: "Dokumentasi pendampingan" },
+  { href: "#berita", label: "Artikel Edukasi", desc: "Tips & wawasan persiapan" },
+] as const;
 
 export function Navbar({ onOpenRegister }: NavbarProps) {
   const [openDropdown, setOpenDropdown] = useState<DropdownId>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<MobileSectionId>("tentang");
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const { theme, mounted, toggleTheme } = useTheme();
@@ -101,7 +119,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
               href="#home"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
-              className="py-2 px-1 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="py-2 px-2 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               Home
             </motion.a>
@@ -115,7 +133,11 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                 onClick={() => toggleDropdown("tentang")}
                 aria-expanded={openDropdown === "tentang"}
                 aria-controls="menu-tentang"
-                className="flex items-center gap-1.5 hover:text-bimbing-blue dark:hover:text-sky-400 py-2 px-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                className={`flex items-center gap-1.5 py-2 px-3 rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue ${
+                  openDropdown === "tentang"
+                    ? "bg-sky-50 dark:bg-slate-800 text-bimbing-blue dark:text-sky-400"
+                    : "hover:text-bimbing-blue dark:hover:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-900"
+                }`}
               >
                 <span>Tentang BIMBING</span>
                 <ChevronDownIcon
@@ -132,24 +154,33 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
                     transition={{ type: "spring", visualDuration: 0.18, bounce: 0.2 }}
-                    className="absolute left-0 mt-1 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-2"
+                    className="absolute left-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-2"
                   >
-                    {[
-                      { href: "#profil", label: "Profil BIMBING" },
-                      { href: "#visi-misi", label: "Visi & Misi" },
-                      { href: "#study", label: "BIMBING STUDY" },
-                      { href: "#career", label: "BIMBING CAREER" },
-                      { href: "#metode", label: "Metode Pendampingan" },
-                    ].map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpenDropdown(null)}
-                        className="block px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
-                      >
-                        {item.label}
-                      </a>
-                    ))}
+                    <div className="px-3 py-1.5 mb-1 border-b border-slate-100 dark:border-slate-800">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-bimbing-blue dark:text-sky-400">
+                        Tentang BIMBING
+                      </span>
+                    </div>
+                    <div className="space-y-0.5">
+                      {TENTANG_ITEMS.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpenDropdown(null)}
+                          className="group flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-slate-800 dark:text-slate-100 hover:bg-sky-50/90 dark:hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                        >
+                          <div>
+                            <span className="block text-sm font-bold group-hover:text-bimbing-blue dark:group-hover:text-sky-400 transition-colors">
+                              {item.label}
+                            </span>
+                            <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                              {item.desc}
+                            </span>
+                          </div>
+                          <ArrowRightIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-bimbing-blue dark:group-hover:text-sky-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
+                        </a>
+                      ))}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -159,7 +190,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
               href="#mentors"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
-              className="py-2 px-1 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="py-2 px-2 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               Experts &amp; Leaders
             </motion.a>
@@ -173,7 +204,11 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                 onClick={() => toggleDropdown("media")}
                 aria-expanded={openDropdown === "media"}
                 aria-controls="menu-media"
-                className="flex items-center gap-1.5 hover:text-bimbing-blue dark:hover:text-sky-400 py-2 px-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                className={`flex items-center gap-1.5 py-2 px-3 rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue ${
+                  openDropdown === "media"
+                    ? "bg-sky-50 dark:bg-slate-800 text-bimbing-blue dark:text-sky-400"
+                    : "hover:text-bimbing-blue dark:hover:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-900"
+                }`}
               >
                 <span>Pusat Media</span>
                 <ChevronDownIcon
@@ -190,24 +225,33 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
                     transition={{ type: "spring", visualDuration: 0.18, bounce: 0.2 }}
-                    className="absolute left-0 mt-1 w-52 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-2"
+                    className="absolute left-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-2"
                   >
-                    {[
-                      { href: "#video", label: "Video Pengenalan" },
-                      { href: "#pengumuman", label: "Pengumuman" },
-                      { href: "#siaran-pers", label: "Siaran Pers" },
-                      { href: "#galeri", label: "Galeri Kegiatan" },
-                      { href: "#berita", label: "Artikel Edukasi" },
-                    ].map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpenDropdown(null)}
-                        className="block px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
-                      >
-                        {item.label}
-                      </a>
-                    ))}
+                    <div className="px-3 py-1.5 mb-1 border-b border-slate-100 dark:border-slate-800">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-bimbing-blue dark:text-sky-400">
+                        Pusat Media Resmi
+                      </span>
+                    </div>
+                    <div className="space-y-0.5">
+                      {MEDIA_ITEMS.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpenDropdown(null)}
+                          className="group flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-slate-800 dark:text-slate-100 hover:bg-sky-50/90 dark:hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+                        >
+                          <div>
+                            <span className="block text-sm font-bold group-hover:text-bimbing-blue dark:group-hover:text-sky-400 transition-colors">
+                              {item.label}
+                            </span>
+                            <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                              {item.desc}
+                            </span>
+                          </div>
+                          <ArrowRightIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-bimbing-blue dark:group-hover:text-sky-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
+                        </a>
+                      ))}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -217,7 +261,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
               href="#faq"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
-              className="py-2 px-1 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
+              className="py-2 px-2 hover:text-bimbing-blue dark:hover:text-sky-400 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bimbing-blue"
             >
               FAQ
             </motion.a>
@@ -262,8 +306,13 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
                     transition={{ type: "spring", visualDuration: 0.18, bounce: 0.2 }}
-                    className="absolute right-0 mt-1 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-2"
+                    className="absolute right-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-2"
                   >
+                    <div className="px-3 py-1.5 mb-1 border-b border-slate-100 dark:border-slate-800">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Pilih Program Pendaftaran
+                      </span>
+                    </div>
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.98 }}
@@ -271,12 +320,17 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                         setOpenDropdown(null);
                         onOpenRegister("BIMBING STUDY");
                       }}
-                      className="w-full text-left px-4 py-2.5 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
+                      className="group w-full flex items-center justify-between gap-3 text-left px-3 py-3 rounded-xl hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 transition-colors"
                     >
-                      <span className="font-bold text-xs block text-bimbing-skyDark dark:text-sky-400">
-                        Siswa SMA/SMK &amp; Gap Year
-                      </span>
-                      BIMBING STUDY
+                      <div>
+                        <span className="font-bold text-[11px] block text-bimbing-skyDark dark:text-sky-400">
+                          Siswa SMA/SMK &amp; Gap Year
+                        </span>
+                        <span className="text-sm font-extrabold group-hover:text-bimbing-blue dark:group-hover:text-sky-400">
+                          BIMBING STUDY
+                        </span>
+                      </div>
+                      <ArrowRightIcon className="w-4 h-4 text-bimbing-skyDark dark:text-sky-400 opacity-70 group-hover:translate-x-0.5 transition-transform" />
                     </motion.button>
                     <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
                     <motion.button
@@ -286,12 +340,17 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                         setOpenDropdown(null);
                         onOpenRegister("BIMBING CAREER");
                       }}
-                      className="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 hover:text-bimbing-blue dark:hover:text-sky-400 transition-colors"
+                      className="group w-full flex items-center justify-between gap-3 text-left px-3 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 transition-colors"
                     >
-                      <span className="font-bold text-xs block text-bimbing-blue dark:text-sky-400">
-                        Mahasiswa Akhir &amp; Lulusan Baru
-                      </span>
-                      BIMBING CAREER
+                      <div>
+                        <span className="font-bold text-[11px] block text-bimbing-blue dark:text-sky-400">
+                          Mahasiswa Akhir &amp; Lulusan Baru
+                        </span>
+                        <span className="text-sm font-extrabold group-hover:text-bimbing-blue dark:group-hover:text-sky-400">
+                          BIMBING CAREER
+                        </span>
+                      </div>
+                      <ArrowRightIcon className="w-4 h-4 text-bimbing-blue dark:text-sky-400 opacity-70 group-hover:translate-x-0.5 transition-transform" />
                     </motion.button>
                   </motion.div>
                 )}
@@ -327,7 +386,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer with Styled Collapsible Dropdown Lists */}
       <AnimatePresence initial={false}>
         {mobileOpen && (
           <motion.div
@@ -339,70 +398,106 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
             style={{ overflow: "hidden" }}
             className="md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
           >
-            <div className="px-6 py-4 space-y-3">
+            <div className="px-5 py-4 space-y-2.5">
               <a
                 href="#home"
-                className="block font-semibold text-slate-700 dark:text-slate-200 py-2"
+                className="block font-semibold text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900"
                 onClick={() => setMobileOpen(false)}
               >
                 Home
               </a>
 
-              <div className="space-y-1">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Tentang BIMBING
-                </span>
-                {[
-                  { href: "#profil", label: "Profil BIMBING" },
-                  { href: "#visi-misi", label: "Visi & Misi" },
-                  { href: "#study", label: "BIMBING STUDY" },
-                  { href: "#career", label: "BIMBING CAREER" },
-                  { href: "#metode", label: "Metode Pendampingan" },
-                ].map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="block pl-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-bimbing-blue dark:hover:text-sky-400"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+              {/* Mobile Collapsible: Tentang BIMBING */}
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileSection((prev) => (prev === "tentang" ? null : "tentang"))
+                  }
+                  aria-expanded={mobileSection === "tentang"}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 text-sm font-bold text-slate-800 dark:text-slate-100"
+                >
+                  <span>Tentang BIMBING</span>
+                  <ChevronDownIcon
+                    className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                      mobileSection === "tentang" ? "rotate-180 text-bimbing-blue dark:text-sky-400" : ""
+                    }`}
+                  />
+                </button>
+                <AnimatePresence initial={false}>
+                  {mobileSection === "tentang" && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      style={{ overflow: "hidden" }}
+                      className="p-1.5 space-y-1 bg-white dark:bg-slate-950"
+                    >
+                      {TENTANG_ITEMS.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-900 hover:text-bimbing-blue dark:hover:text-sky-400"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               <a
                 href="#mentors"
-                className="block font-semibold text-slate-700 dark:text-slate-200 py-2"
+                className="block font-semibold text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900"
                 onClick={() => setMobileOpen(false)}
               >
                 Experts &amp; Leaders
               </a>
 
-              <div className="space-y-1">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Pusat Media
-                </span>
-                {[
-                  { href: "#video", label: "Video Pengenalan" },
-                  { href: "#pengumuman", label: "Pengumuman" },
-                  { href: "#siaran-pers", label: "Siaran Pers" },
-                  { href: "#galeri", label: "Galeri Kegiatan" },
-                  { href: "#berita", label: "Artikel Edukasi" },
-                ].map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="block pl-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-bimbing-blue dark:hover:text-sky-400"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+              {/* Mobile Collapsible: Pusat Media */}
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setMobileSection((prev) => (prev === "media" ? null : "media"))}
+                  aria-expanded={mobileSection === "media"}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 text-sm font-bold text-slate-800 dark:text-slate-100"
+                >
+                  <span>Pusat Media</span>
+                  <ChevronDownIcon
+                    className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                      mobileSection === "media" ? "rotate-180 text-bimbing-blue dark:text-sky-400" : ""
+                    }`}
+                  />
+                </button>
+                <AnimatePresence initial={false}>
+                  {mobileSection === "media" && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      style={{ overflow: "hidden" }}
+                      className="p-1.5 space-y-1 bg-white dark:bg-slate-950"
+                    >
+                      {MEDIA_ITEMS.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-900 hover:text-bimbing-blue dark:hover:text-sky-400"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               <a
                 href="#faq"
-                className="block font-semibold text-slate-700 dark:text-slate-200 py-2"
+                className="block font-semibold text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900"
                 onClick={() => setMobileOpen(false)}
               >
                 FAQ
