@@ -15,8 +15,8 @@ export const VIDEOS = [
     description: "Mengenal layanan pendampingan dan dua program utama BIMBING.",
   },
   {
-    id: "yW6aWd_W6iI",
-    embedUrl: "https://www.youtube.com/embed/yW6aWd_W6iI?rel=0",
+    id: "RkUH09d16fA",
+    embedUrl: "https://www.youtube.com/embed/RkUH09d16fA?rel=0",
     title: "Video News Release (VNR)",
     description: "Rilis berita video resmi pengenalan platform dan website bimbing.my.id.",
   },
