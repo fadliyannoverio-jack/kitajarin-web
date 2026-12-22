@@ -393,7 +393,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
             <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
               Galeri Dokumentasi Kegiatan
             </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {GALLERY_ITEMS.map((photo) => (
                 <motion.button
                   key={photo.title}
@@ -409,7 +409,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                     width={500}
                     height={320}
                     loading="lazy"
-                    className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-44 object-cover object-top group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-3">
                     <span className="text-white text-xs font-semibold">{photo.title}</span>
@@ -447,7 +447,7 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                   alt={selectedPhoto.alt}
                   width={640}
                   height={420}
-                  className="w-full max-h-96 object-cover"
+                  className="w-full max-h-96 object-cover object-top"
                 />
                 <motion.button
                   type="button"

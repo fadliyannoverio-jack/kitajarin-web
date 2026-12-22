@@ -79,11 +79,11 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
           aria-hidden="true"
           className="pointer-events-none absolute -inset-y-12 inset-x-0 z-0 overflow-hidden"
         >
-          <div className="hero-marquee flex h-full w-[400%] md:w-[266.67%]">
+          <div className="hero-marquee flex h-full w-[500%] md:w-[333.3333%]">
             {SLIDE_TRACK.map((photo, idx) => (
               <div
                 key={`${photo.title}-${idx}`}
-                className="relative w-[12.5%] shrink-0 h-full overflow-hidden"
+                className="relative w-[10%] shrink-0 h-full overflow-hidden"
               >
                 <img
                   src={photo.src}
@@ -91,7 +91,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                   width={900}
                   height={675}
                   fetchPriority={idx < 3 ? "high" : "auto"}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             ))}

@@ -286,6 +286,11 @@ export const GALLERY_ITEMS = [
     alt: "Konsultasi personal 1-on-1 bersama mentor menggunakan laptop",
     src: "/images/galeri/konsultasi-1on1.jpg",
   },
+  {
+    title: "Kesiapan Mentor BIMBING",
+    alt: "Potret mentor BIMBING yang siap mendampingi persiapan pendidikan dan karier peserta",
+    src: "/images/galeri/profil-mentor-bimbing.jpg",
+  },
 ] as const;
 
 export const FAQ_CATEGORIES: Array<{
