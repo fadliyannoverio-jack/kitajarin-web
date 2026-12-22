@@ -409,7 +409,8 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                     width={500}
                     height={320}
                     loading="lazy"
-                    className="w-full h-44 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    style={{ objectPosition: photo.objectPosition ?? "center" }}
+                    className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-3">
                     <span className="text-white text-xs font-semibold">{photo.title}</span>
@@ -447,7 +448,8 @@ export function MentorsAndMedia({ onOpenRegister }: MentorsAndMediaProps) {
                   alt={selectedPhoto.alt}
                   width={640}
                   height={420}
-                  className="w-full max-h-96 object-cover object-top"
+                  style={{ objectPosition: selectedPhoto.objectPosition ?? "center" }}
+                  className="w-full max-h-96 object-cover"
                 />
                 <motion.button
                   type="button"

@@ -91,7 +91,8 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                   width={900}
                   height={675}
                   fetchPriority={idx < 3 ? "high" : "auto"}
-                  className="w-full h-full object-cover object-top"
+                  style={{ objectPosition: photo.objectPosition ?? "center" }}
+                  className="w-full h-full object-cover"
                 />
               </div>
             ))}

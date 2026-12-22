@@ -265,7 +265,14 @@ export const EXPERT_LIST: ExpertEntry[] = [
   },
 ];
 
-export const GALLERY_ITEMS = [
+export type GalleryItem = {
+  title: string;
+  alt: string;
+  src: string;
+  objectPosition?: string;
+};
+
+export const GALLERY_ITEMS: readonly GalleryItem[] = [
   {
     title: "Pendampingan Tatap Muka",
     alt: "Sesi pendampingan belajar tatap muka bersama mentor BIMBING",
@@ -290,8 +297,9 @@ export const GALLERY_ITEMS = [
     title: "Kesiapan Mentor BIMBING",
     alt: "Potret mentor BIMBING yang siap mendampingi persiapan pendidikan dan karier peserta",
     src: "/images/galeri/profil-mentor-bimbing.jpg",
+    objectPosition: "50% 38%",
   },
-] as const;
+];
 
 export const FAQ_CATEGORIES: Array<{
   id: FaqCategory;
