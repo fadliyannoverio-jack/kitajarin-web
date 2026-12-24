@@ -319,7 +319,7 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed text-justify">
               Saksikan video pengenalan layanan, panduan website resmi, serta rekaman lengkap dan
-              liputan News Release Press Conference Product Launch BIMBING.
+              highlight acara Press Conference Product Launch BIMBING.
             </p>
           </ScrollReveal>
 
@@ -371,11 +371,11 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
             ))}
           </div>
 
-          {/* Vertical News Release Spotlight Card */}
+          {/* Vertical Highlight Press Conference Spotlight Card */}
           <div className="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800">
             <ScrollReveal className="flex flex-wrap items-center justify-between gap-2 mb-5">
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                Liputan Video News Release (YouTube Shorts)
+                Highlight Event Press Conference (YouTube Shorts)
               </h3>
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 Format Vertikal 9:16

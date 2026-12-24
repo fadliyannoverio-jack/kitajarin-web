@@ -58,15 +58,15 @@ export const VIDEOS: readonly VideoItem[] = [
 export const VERTICAL_VIDEOS: readonly VerticalVideoItem[] = [
   {
     id: "x4ryTLwHy0c",
-    badge: "News Release",
-    meta: "YouTube Shorts • Liputan Resmi",
-    title: "Video News Release — Press Conference Product Launch",
+    badge: "Highlight Press Conference",
+    meta: "YouTube Shorts • Dokumentasi Acara",
+    title: "Video highlight Event Press Conference",
     description:
-      "Liputan singkat bernilai berita mengenai peluncuran resmi BIMBING yang merangkum suasana Press Conference Product Launch serta kutipan langsung pemaparan program pendampingan pendidikan dan karier.",
+      "Cuplikan momen utama kegiatan Press Conference Product Launch BIMBING yang menampilkan suasana acara, kehadiran peserta serta tamu undangan, hingga sesi pemaparan program pendampingan pendidikan dan karier.",
     highlights: [
-      "Peluncuran resmi platform bimbing.my.id pada 22 Desember 2026 di UPJ Bintaro.",
-      "Pengenalan jalur pendampingan BIMBING STUDY dan BIMBING CAREER secara online maupun tatap muka.",
-      "Ringkasan liputan berita acara beserta kutipan utama tim dan narasumber.",
+      "Rangkaian acara Press Conference Product Launch BIMBING pada 22 Desember 2026 di Gedung A Lantai 8 UPJ Bintaro.",
+      "Momen kebersamaan tim, narasumber, dan tamu undangan selama kegiatan berlangsung.",
+      "Sorotan sesi pengenalan platform bimbing.my.id serta program BIMBING STUDY dan BIMBING CAREER.",
     ],
     embedUrl: "https://www.youtube.com/embed/x4ryTLwHy0c?rel=0",
     watchUrl: "https://youtube.com/shorts/x4ryTLwHy0c",
