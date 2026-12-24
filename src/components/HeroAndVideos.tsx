@@ -9,8 +9,14 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { GALLERY_ITEMS, PROGRAMS, VIDEOS, type ProgramName } from "@/data/bimbing";
-import { ArrowRightIcon, CheckCircleIcon, PlayCircleIcon } from "./Icons";
+import {
+  GALLERY_ITEMS,
+  PROGRAMS,
+  VERTICAL_VIDEOS,
+  VIDEOS,
+  type ProgramName,
+} from "@/data/bimbing";
+import { ArrowRightIcon, CheckCircleIcon, ExternalLinkIcon, PlayCircleIcon } from "./Icons";
 import { ScrollReveal } from "./ScrollReveal";
 
 interface HeroAndVideosProps {
@@ -299,28 +305,33 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
       {/* Video Showcase Section */}
       <section
         id="video"
-        className="py-20 bg-slate-50 dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 transition-colors duration-200"
+        className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 transition-colors duration-200"
       >
         <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-bimbing-skyDark dark:text-sky-400 font-bold text-sm tracking-wider uppercase">
-                Video Pengenalan
+                Video Pengenalan &amp; Press Conference
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
                 Kenali BIMBING Lebih Dekat
               </h2>
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed text-justify">
-              Putar kedua video berikut untuk mengenal layanan pendampingan BIMBING dan panduan
-              menjelajahi website resmi kami.
+              Saksikan video pengenalan layanan, panduan website resmi, serta rekaman lengkap dan
+              liputan News Release Press Conference Product Launch BIMBING.
             </p>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          {/* Landscape Videos (3-column balanced row on desktop, 2+1 span on tablet) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {VIDEOS.map((video, idx) => (
-              <ScrollReveal key={video.id} delay={idx * 0.08}>
-                <div className="bg-white dark:bg-slate-800/80 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm h-full">
+              <ScrollReveal
+                key={video.id}
+                delay={idx * 0.07}
+                className="[&:last-child]:md:col-span-2 [&:last-child]:lg:col-span-1"
+              >
+                <div className="bg-white dark:bg-slate-800/80 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm h-full flex flex-col">
                   <div className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
                     <iframe
                       className="w-full h-full"
@@ -331,17 +342,114 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
                       allowFullScreen
                     />
                   </div>
-                  <div className="px-2 pt-3 pb-1">
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                      {video.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
-                      {video.description}
-                    </p>
+                  <div className="px-1.5 pt-3.5 pb-1 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-bimbing-blue dark:bg-blue-950/80 dark:text-sky-300 mb-2">
+                        {video.badge}
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
+                        {video.title}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed text-justify">
+                        {video.description}
+                      </p>
+                    </div>
+                    <div className="pt-2 border-t border-slate-100 dark:border-slate-700/70">
+                      <a
+                        href={video.watchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-bold text-bimbing-blue dark:text-sky-400 hover:underline"
+                      >
+                        <span>Buka di YouTube</span>
+                        <ExternalLinkIcon className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </ScrollReveal>
             ))}
+          </div>
+
+          {/* Vertical News Release Spotlight Card */}
+          <div className="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800">
+            <ScrollReveal className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                Liputan Video News Release (YouTube Shorts)
+              </h3>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Format Vertikal 9:16
+              </span>
+            </ScrollReveal>
+
+            <div className="space-y-6">
+              {VERTICAL_VIDEOS.map((item, idx) => (
+                <ScrollReveal key={item.id} delay={idx * 0.08}>
+                  <div className="bg-white dark:bg-slate-800/80 p-5 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-10 items-center">
+                    <div className="w-full max-w-[260px] md:max-w-none mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-slate-950 border border-slate-200/60 dark:border-slate-700 shadow-md">
+                      <iframe
+                        className="w-full h-full"
+                        src={item.embedUrl}
+                        title={item.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex flex-col justify-between gap-6">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                          <span className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-50 text-bimbing-skyDark dark:bg-sky-950/80 dark:text-sky-300">
+                            {item.badge}
+                          </span>
+                          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            {item.meta}
+                          </span>
+                        </div>
+                        <h4 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                          {item.title}
+                        </h4>
+                        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 leading-relaxed text-justify">
+                          {item.description}
+                        </p>
+
+                        <ul className="mt-5 space-y-2.5">
+                          {item.highlights.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200"
+                            >
+                              <CheckCircleIcon className="w-5 h-5 text-bimbing-blue dark:text-sky-400 shrink-0 mt-0.5" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="pt-4 border-t border-slate-100 dark:border-slate-700/70 flex flex-wrap items-center gap-3">
+                        <a
+                          href={item.watchUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-bimbing-blue hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+                        >
+                          <span>Tonton di YouTube Shorts</span>
+                          <ExternalLinkIcon className="w-4 h-4" />
+                        </a>
+                        <a
+                          href="#siaran-pers"
+                          className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition-colors"
+                        >
+                          <span>Baca Siaran Pers Resmi</span>
+                          <ArrowRightIcon className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

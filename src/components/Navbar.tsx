@@ -22,7 +22,7 @@ const TENTANG_ITEMS = [
 ] as const;
 
 const MEDIA_ITEMS = [
-  { href: "#video", label: "Video Pengenalan", desc: "Get to Know BIMBING & VNR" },
+  { href: "#video", label: "Video & Press Conference", desc: "Profil, VNR & News Release" },
   { href: "#pengumuman", label: "Pengumuman", desc: "Info batch pendaftaran" },
   { href: "#siaran-pers", label: "Siaran Pers", desc: "Rilis resmi media" },
   { href: "#galeri", label: "Galeri Kegiatan", desc: "Dokumentasi pendampingan" },

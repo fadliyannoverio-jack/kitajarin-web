@@ -7,20 +7,71 @@ export const WHATSAPP_DISPLAY = "0813-1967-4736";
 export const INSTAGRAM_URL =
   "https://www.instagram.com/bimbing.my?dmpr=ZndhM2R0am1hbWps";
 
-export const VIDEOS = [
+export interface VideoItem {
+  id: string;
+  embedUrl: string;
+  watchUrl: string;
+  badge: string;
+  title: string;
+  description: string;
+}
+
+export interface VerticalVideoItem {
+  id: string;
+  badge: string;
+  meta: string;
+  title: string;
+  description: string;
+  highlights: readonly string[];
+  embedUrl: string;
+  watchUrl: string;
+}
+
+export const VIDEOS: readonly VideoItem[] = [
   {
     id: "Gv8qd40uoTY",
     embedUrl: "https://www.youtube.com/embed/Gv8qd40uoTY?rel=0",
+    watchUrl: "https://youtu.be/Gv8qd40uoTY",
+    badge: "Profil Layanan",
     title: "Get to Know BIMBING",
     description: "Mengenal layanan pendampingan dan dua program utama BIMBING.",
   },
   {
     id: "RkUH09d16fA",
     embedUrl: "https://www.youtube.com/embed/RkUH09d16fA?rel=0",
+    watchUrl: "https://youtu.be/RkUH09d16fA",
+    badge: "Video News Release",
     title: "Video News Release (VNR)",
     description: "Rilis berita video resmi pengenalan platform dan website bimbing.my.id.",
   },
-] as const;
+  {
+    id: "E4QpGJNmI60",
+    embedUrl: "https://www.youtube.com/embed/E4QpGJNmI60?rel=0",
+    watchUrl: "https://youtu.be/E4QpGJNmI60",
+    badge: "Press Conference",
+    title: "Video Press Conference BIMBING",
+    description:
+      "Rekaman lengkap presentasi Press Conference Product Launch BIMBING STUDY & BIMBING CAREER di Universitas Pembangunan Jaya.",
+  },
+];
+
+export const VERTICAL_VIDEOS: readonly VerticalVideoItem[] = [
+  {
+    id: "x4ryTLwHy0c",
+    badge: "News Release",
+    meta: "YouTube Shorts • Liputan Resmi",
+    title: "Video News Release — Press Conference Product Launch",
+    description:
+      "Liputan singkat bernilai berita mengenai peluncuran resmi BIMBING yang merangkum suasana Press Conference Product Launch serta kutipan langsung pemaparan program pendampingan pendidikan dan karier.",
+    highlights: [
+      "Peluncuran resmi platform bimbing.my.id pada 22 Desember 2026 di UPJ Bintaro.",
+      "Pengenalan jalur pendampingan BIMBING STUDY dan BIMBING CAREER secara online maupun tatap muka.",
+      "Ringkasan liputan berita acara beserta kutipan utama tim dan narasumber.",
+    ],
+    embedUrl: "https://www.youtube.com/embed/x4ryTLwHy0c?rel=0",
+    watchUrl: "https://youtube.com/shorts/x4ryTLwHy0c",
+  },
+];
 
 export const PRINCIPLES = [
   {
