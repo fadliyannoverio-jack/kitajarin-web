@@ -318,19 +318,15 @@ export function HeroAndVideos({ onOpenRegister }: HeroAndVideosProps) {
               </h2>
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed text-justify">
-              Saksikan video pengenalan layanan, panduan website resmi, serta rekaman lengkap dan
-              highlight acara Press Conference Product Launch BIMBING.
+              Saksikan video pengenalan layanan, panduan website resmi, serta rekaman lengkap,
+              liputan News Release, dan highlight acara Press Conference Product Launch BIMBING.
             </p>
           </ScrollReveal>
 
-          {/* Landscape Videos (3-column balanced row on desktop, 2+1 span on tablet) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Landscape Videos (2x2 balanced grid on tablet & desktop) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {VIDEOS.map((video, idx) => (
-              <ScrollReveal
-                key={video.id}
-                delay={idx * 0.07}
-                className="[&:last-child]:md:col-span-2 [&:last-child]:lg:col-span-1"
-              >
+              <ScrollReveal key={video.id} delay={idx * 0.07}>
                 <div className="bg-white dark:bg-slate-800/80 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm h-full flex flex-col">
                   <div className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
                     <iframe

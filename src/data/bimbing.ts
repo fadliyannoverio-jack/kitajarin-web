@@ -53,6 +53,15 @@ export const VIDEOS: readonly VideoItem[] = [
     description:
       "Rekaman lengkap presentasi Press Conference Product Launch BIMBING STUDY & BIMBING CAREER di Universitas Pembangunan Jaya.",
   },
+  {
+    id: "l-IdW7b7Mnc",
+    embedUrl: "https://www.youtube.com/embed/l-IdW7b7Mnc?rel=0",
+    watchUrl: "https://youtu.be/l-IdW7b7Mnc",
+    badge: "News Release Presscon",
+    title: "Video News Release — Press Conference BIMBING",
+    description:
+      "Liputan Video News Release resmi kegiatan Press Conference Product Launch BIMBING yang memuat gambaran acara, nilai berita peluncuran, serta kutipan narasumber.",
+  },
 ];
 
 export const VERTICAL_VIDEOS: readonly VerticalVideoItem[] = [
